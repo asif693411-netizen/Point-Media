@@ -4,7 +4,7 @@
 
   <url>
     <loc>https://point-media.link/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>1.00</priority>
     <image:image>
       <image:loc>https://point-media.link/logo.png</image:loc>
@@ -29,6 +29,12 @@
   </url>
 
   <url>
+    <loc>https://point-media.link/audit.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.90</priority>
+  </url>
+
+  <url>
     <loc>https://point-media.link/socials.html</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
@@ -36,7 +42,7 @@
 
   <url>
     <loc>https://point-media.link/services.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.80</priority>
   </url>
 
@@ -48,7 +54,8 @@
 
   <url>
     <loc>https://point-media.link/contact.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.70</priority>
   </url>
+
 </urlset>

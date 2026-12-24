@@ -84,6 +84,22 @@ p { font-size: 1.1rem; color: rgba(255,255,255,0.7); margin-bottom: 20px; font-w
 
 footer { position: relative; z-index: 10; text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-size: 0.7rem; color: #444; letter-spacing: 4px; border-top: 1px solid rgba(255,255,255,0.05); }
 @media (max-width: 968px) { .nav-menu { display: none; } .menu-toggle { display: block; }
+
+/* PM-LEAD-2026-12-24 */
+.nav-menu a.nav-audit{opacity:1!important;color:#000!important;background:#00f2fe;padding:7px 14px;border-radius:50px;font-weight:900}
+.mobile-overlay a.nav-audit{color:#00f2fe!important;font-weight:900}
+.menu a.nav-audit{color:#00f2fe!important;font-weight:800}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:7000;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 4px 22px rgba(37,211,102,.55);transition:.3s}
+.wa-float:hover{transform:scale(1.08)}
+.pm-card{background:rgba(255,255,255,.02);border:1px solid rgba(0,242,254,.15);border-radius:24px;padding:45px 25px;backdrop-filter:blur(15px);margin-top:40px;text-align:center}
+.pm-item{opacity:1!important;transform:none!important}
+.pm-mini-cta{display:inline-block;margin-top:14px;color:#00f2fe;text-decoration:none;font-family:'Syne';font-size:11px;font-weight:800;letter-spacing:1px}
+.pm-mini-cta:hover{text-decoration:underline}
+.pm-work{display:block;background:rgba(255,255,255,.03);padding:30px;border-radius:20px;border:1px solid rgba(255,255,255,.05);text-align:left;text-decoration:none;transition:.4s}
+.pm-work:hover{border-color:#00f2fe;background:rgba(0,242,254,.08)}
+.pm-work h3{font-family:'Syne';font-weight:700;font-size:1.25rem;color:#fff;margin-bottom:10px}
+.pm-work p{font-size:.95rem;color:#94a3b8;font-weight:300;line-height:1.7}
+.pm-work span{color:#00f2fe;font-family:'Syne';font-size:11px;font-weight:800;letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -98,7 +114,7 @@ footer { position: relative; z-index: 10; text-align: center; padding: 60px 20px
         <li><a href="founder.html">FOUNDER</a></li>
         <li><a href="services.html">SERVICES</a></li>
         <li><a href="press.html">PRESS</a></li>
-        <li><a href="contact.html" class="active">CONTACT</a></li>
+        <li><a href="audit.html" class="nav-audit">FREE AUDIT</a></li><li><a href="contact.html" class="active">CONTACT</a></li>
     </ul>
     <div class="menu-toggle" id="openMenu"><i class="fas fa-bars"></i></div>
   </div>
@@ -110,14 +126,22 @@ footer { position: relative; z-index: 10; text-align: center; padding: 60px 20px
         <li><a href="founder.html">FOUNDER</a></li>
         <li><a href="services.html">SERVICES</a></li>
         <li><a href="press.html">PRESS</a></li>
-        <li><a href="contact.html">CONTACT</a></li>
+        <li><a href="audit.html" class="nav-audit">FREE AUDIT</a></li><li><a href="contact.html">CONTACT</a></li>
     </ul>
 </div>
 
 <section class="contact-section">
     <h1 class="title-glow" id="animate-title">CONNECT WITH US</h1>
 
-    <div class="contact-grid">
+    
+    <div class="card animate-card" style="margin-bottom:25px;">
+        <h2>FREE WEBSITE AUDIT</h2>
+        <p>Not sure why your website is not bringing you customers? Send us your website address — we will check its Google ranking, mobile view, loading speed and security, and send you a clear one-page report. Free, no obligation.</p>
+        <a href="audit.html" class="wa-cta" style="background: var(--neon); color: #000;"><i class="fas fa-search"></i> GET MY FREE AUDIT</a>
+        <p style="margin-top:18px; font-size:0.95rem;">Prefer email? Write to <a href="mailto:asif@point-media.link" style="color: var(--neon); text-decoration: none; font-weight: 700;">asif@point-media.link</a></p>
+    </div>
+
+<div class="contact-grid">
         <div class="card animate-card">
             <h2>OFFICIAL INQUIRY</h2>
             <p>info@syedasifali.link</p>
@@ -175,5 +199,7 @@ footer { position: relative; z-index: 10; text-align: center; padding: 60px 20px
         openBtn.innerHTML = '<i class="fas fa-bars"></i>';
     });
 </script>
+
+<a class="wa-float" href="https://wa.me/971527157894?text=Hello%20Point%20Media%2C%20I%20want%20a%20free%20website%20audit." target="_blank" rel="noopener" aria-label="Chat with Point Media on WhatsApp"><i class="fab fa-whatsapp"></i></a>
 </body>
 </html>

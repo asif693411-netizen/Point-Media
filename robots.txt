@@ -11,6 +11,7 @@ Allow: /services.html
 Allow: /founder.html
 Allow: /press.html
 Allow: /contact.html
+Allow: /audit.html
 Allow: /socials.html
 
 # Block TechBullion from Indexing

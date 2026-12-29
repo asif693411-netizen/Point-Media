@@ -155,6 +155,33 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
 .recv-info ul, .recv-info ol { padding-left: 22px; }
 .recv-info h3 { font-family: 'Syne'; color: #fff; margin-top: 22px; }
 .wa-big { display: inline-block; background: #25D366; color: #fff; padding: 15px 26px; border-radius: 10px; font-weight: 800; text-decoration: none; margin-top: 12px; }
+
+/* ===== LIVE CALL SCREEN (Gemini Live — pure call, no typing) ===== */
+.call-btn { width: 120px; height: 120px; border-radius: 50%; border: none; background: #25D366; color: #fff; font-size: 46px; cursor: pointer; margin: 18px auto 12px; display: flex; align-items: center; justify-content: center; animation: callPulse 2s infinite; transition: 0.3s; }
+.call-btn:hover { transform: scale(1.06); }
+@keyframes callPulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); } 70% { box-shadow: 0 0 0 26px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+.call-hint { color: #94a3b8; font-weight: 300; font-size: 0.95rem; max-width: 520px; margin: 4px auto 10px; line-height: 1.65; }
+.avatar-wrap { position: relative; width: 128px; height: 128px; margin: 12px auto 14px; }
+.avatar-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(0,242,254,0.5); z-index: 1; }
+.avatar-wrap.speaking .avatar-ring { animation: ringPulse 0.8s ease-out infinite; border-color: var(--neon); }
+.avatar-wrap.listening .avatar-ring { animation: ringPulse 1.5s ease-out infinite; border-color: var(--pink); }
+@keyframes ringPulse { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.35); opacity: 0; } }
+.avatar-circle { width: 128px; height: 128px; border-radius: 50%; background: radial-gradient(circle at 50% 32%, rgba(0,242,254,0.35), rgba(112,0,255,0.25) 75%); border: 2px solid var(--neon); display: flex; align-items: center; justify-content: center; font-family: 'Syne'; font-weight: 800; font-size: 3rem; color: #fff; position: relative; z-index: 2; }
+.call-name { font-family: 'Syne'; font-weight: 800; font-size: 1.5rem; color: #fff; }
+.call-role { color: #94a3b8; font-size: 0.8rem; letter-spacing: 2px; margin: 4px 0 12px; font-family: 'Orbitron'; }
+.call-status { font-size: 1.05rem; color: #e2f5ff; min-height: 26px; font-weight: 300; }
+.call-timer { font-family: 'Orbitron'; color: var(--neon); letter-spacing: 3px; font-size: 1rem; margin: 8px 0 24px; }
+.call-controls { display: flex; gap: 26px; justify-content: center; padding-bottom: 6px; }
+.ctl-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 76px; height: 76px; border-radius: 50%; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 20px; transition: 0.3s; font-family: 'Space Grotesk'; }
+.ctl-btn span { font-size: 0.6rem; font-family: 'Syne'; font-weight: 700; letter-spacing: 0.5px; }
+.ctl-btn:hover { border-color: var(--neon); }
+.ctl-btn.muted { background: rgba(241,0,255,0.22); border-color: var(--pink); }
+.ctl-btn.end { background: #e11d48; border-color: #e11d48; }
+.ctl-btn.end:hover { background: #be123c; border-color: #be123c; }
+.call-error-note { color: #fda4af; background: rgba(225,29,72,0.08); border: 1px solid rgba(225,29,72,0.35); border-radius: 14px; padding: 18px; line-height: 1.7; font-weight: 300; max-width: 560px; margin: 0 auto 18px; }
+.try-again { margin-top: 16px; background: transparent; color: var(--neon); border: 1px solid var(--neon); border-radius: 50px; padding: 12px 30px; font-family: 'Syne'; font-weight: 800; font-size: 0.8rem; cursor: pointer; transition: 0.3s; }
+.try-again:hover { box-shadow: 0 0 18px rgba(0,242,254,0.5); }
+.lang-pill:disabled { opacity: 0.4; cursor: not-allowed; }
 </style>
 <link rel="icon" type="image/png" sizes="1024x1024" href="https://point-media.link/logo.png">
 <link rel="shortcut icon" type="image/png" href="https://point-media.link/logo.png">
@@ -195,7 +222,7 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
   <p class="sub-title" id="sub-title">Talk to our receptionist right here — in English, Urdu or Arabic. Ask about prices, services, or the free website check.</p>
 
   <div class="card-main" id="service-card">
-    <div class="recv-wrap">
+        <div class="recv-wrap">
       <span class="brand-badge bg-pointmedia">POINT MEDIA • LIVE DEMO</span>
       <h2 style="margin-bottom:18px;">Meet Sara — Our AI Receptionist</h2>
 
@@ -205,20 +232,34 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
         <button type="button" class="lang-pill" data-lang="ar">العربية</button>
       </div>
 
-      <div class="recv-status"><span class="status-dot" id="statusDot"></span><span id="statusText">Choose a language, then tap the microphone.</span></div>
-      <div class="voice-note" id="voiceNote"></div>
+      <!-- IDLE: sirf ek bara Call button — koi type box nahi, koi chips nahi -->
+      <div id="callIdle">
+        <button type="button" class="call-btn" id="callBtn" aria-label="Call Sara"><i class="fas fa-phone"></i></button>
+        <div class="call-hint" id="callHint">Tap the green button to start a live voice call with Sara — just talk, like a normal phone call.</div>
+      </div>
 
-      <button type="button" class="mic-btn" id="micBtn" aria-label="Speak to the receptionist"><i class="fas fa-microphone"></i></button>
-      <div class="mic-hint" id="micHint">Tap and speak — or tap a question below, or type your question.</div>
+      <!-- CALL SCREEN: avatar, status, timer, mute, end — bas -->
+      <div id="callScreen" hidden>
+        <div class="avatar-wrap" id="avatarWrap">
+          <div class="avatar-ring"></div>
+          <div class="avatar-circle">S</div>
+        </div>
+        <div class="call-name">Sara</div>
+        <div class="call-role">POINT MEDIA • AI RECEPTIONIST</div>
+        <div class="call-status" id="callStatus">Connecting…</div>
+        <div class="call-timer" id="callTimer">00:00</div>
+        <div class="call-controls">
+          <button type="button" class="ctl-btn" id="muteBtn" aria-label="Mute microphone"><i class="fas fa-microphone" id="muteIcon"></i><span id="muteLabel">Mute</span></button>
+          <button type="button" class="ctl-btn end" id="endBtn" aria-label="End call"><i class="fas fa-phone-slash"></i><span id="endLabel">End Call</span></button>
+        </div>
+      </div>
 
-      <div class="chat-log" id="chatLog" aria-live="polite"></div>
-
-      <div class="chips" id="chips"></div>
-
-      <form class="type-row" id="typeRow">
-        <input type="text" id="typeInput" placeholder="Type your question here…" autocomplete="off">
-        <button type="submit" id="sendBtn">Send</button>
-      </form>
+      <!-- ERROR: sirf ek saaf note + WhatsApp — type wala koi rasta nahi -->
+      <div id="callError" hidden>
+        <div class="call-error-note" id="callErrorNote"></div>
+        <a class="wa-big" id="callErrorWa" href="https://wa.me/971527157894?text=Hello%20Point%20Media%2C%20I%20was%20trying%20the%20live%20AI%20receptionist%20call%20on%20your%20website%20and%20I%20have%20a%20question." target="_blank" rel="noopener">Chat on WhatsApp: +971 52 715 7894</a>
+        <div><button type="button" class="try-again" id="tryAgainBtn">Try Again</button></div>
+      </div>
     </div>
   </div>
 </section>
@@ -284,467 +325,472 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
     "use strict";
 
     /* ============ CONFIG ============ */
-    var WA_NUMBER = "971527157894";
-    var WA_TEXT = "Hello Point Media, I was talking to your AI receptionist on your website and I have a question.";
-    var WA_LINK = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(WA_TEXT);
-    var RATE = 0.97;   /* natural conversation speed */
-    var PITCH = 1.0;
+    var TOKEN_URL = "https://pointmedia-voice.asif693411-ba8.workers.dev/live-token";
+    var WS_URL = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained?access_token=";
+    var MODEL = "models/gemini-2.5-flash-native-audio-preview-12-2025";
+    var VOICE_NAME = "Aoede";
+    var MIC_RATE = 16000;    /* Gemini Live input: 16 kHz PCM */
+    var PLAY_RATE = 24000;   /* Gemini Live output: 24 kHz PCM */
 
-    var LANGS = {
-        en: { recog: "en-US", voicePref: ["en-US", "en-GB", "en"], dir: "ltr",
-              sendLabel: "Send", typePlaceholder: "Type your question here…" },
-        ur: { recog: "ur-PK", voicePref: ["ur-PK", "ur-IN", "ur"], dir: "rtl",
-              sendLabel: "بھیجیں", typePlaceholder: "اپنا سوال یہاں لکھیں…" },
-        ar: { recog: "ar-SA", voicePref: ["ar-SA", "ar-EG", "ar-AE", "ar"], dir: "rtl",
-              sendLabel: "إرسال", typePlaceholder: "اكتب سؤالك هنا…" }
-    };
+    var LANG_CODE = { en: "en-US", ur: "ur-PK", ar: "ar-SA" };
+    var LANG_NAME = { en: "English", ur: "Urdu", ar: "Arabic" };
 
-    /* ============ ANSWER SCRIPT (real Point Media facts only) ============ */
-    var SCRIPT = {
+    /* Call screen ke tamam alfaaz — teenon zabanon mein */
+    var UI = {
         en: {
-            greeting: "Hello, and welcome to Point Media. My name is Sara, how may I help you today? You can ask me about our website prices, our services, or the free website health check.",
-            price: "A complete business website starts from 499 dirhams, one time. The final price depends on how many pages you need. Would you like a free check of your current website first?",
-            services: "We build business websites, repair and secure existing websites, and look after them with a monthly care plan. We also design logos, set up membership systems, and run a free website health check. Which of these would you like to know more about?",
-            freecheck: "The free health check is simple. Visit scanner dot point media dot link, type your website address, and you will see a full report on its security, speed and Google readiness, with the actual evidence for every mark. It is completely free, and there is no sign-up.",
-            repair: "Yes, we repair and secure existing websites. If your site is slow, broken or has been hacked, we fix it, secure it, and hand it back clean. Send us your website address on WhatsApp and we will check it for free first.",
-            care: "Our monthly care plan costs 99 dirhams per month. It covers updates, security checks, backups and small changes, so your website stays safe and up to date without you worrying about it.",
-            logo: "Yes, we design professional logos and complete brand identities. Tell us about your business on WhatsApp, and we will show you options and a fixed price before any work begins.",
-            membership: "Our membership system gives your organisation online member records, member cards with photos, and payment tracking, all in one place. Message us on WhatsApp and we will show you how it works.",
-            receptionist: "The receptionist you are talking to right now is a small taste of what we install for businesses. The full version answers your business phone 24 hours a day, in English, Urdu and Arabic, books appointments, and sends WhatsApp confirmations. The price depends on your call volume, so message us on WhatsApp for a fixed quote.",
-            delivery: "A standard business website is usually ready within a few days, once we have your text and photos. We confirm the exact timeline before we start, so there are no surprises.",
-            hours: "We are an online business, so you can reach us any time. The fastest way is WhatsApp, and we reply during working hours, usually the same day.",
-            location: "Point Media is based in the United Arab Emirates, and we work with businesses in the UAE and around the world. Everything is handled online, so distance is never a problem.",
-            contact: "The best way to reach us is WhatsApp, at plus 971, 52, 715, 7894. Tap the WhatsApp button and you can talk to our team directly. Shall I open it for you?",
-            founder: "Point Media was founded by Syed Asif Ali, a UAE-based entrepreneur. He also founded Pointika, our sister brand for digital storytelling and media.",
-            thanks: "You are most welcome. Is there anything else I can help you with?",
-            bye: "Thank you for visiting Point Media. We look forward to hearing from you on WhatsApp. Have a great day.",
-            fallback: "That is a good question, and I want to give you the right answer rather than guess. Our team can answer it properly on WhatsApp, at plus 971, 52, 715, 7894. Tap the button below and ask them directly, they usually reply the same day.",
-            waButton: "Chat on WhatsApp",
-            statusReady: "Ready — tap the microphone and speak.",
-            statusListening: "Listening… speak now.",
-            statusSpeaking: "Sara is speaking… tap the microphone to stop.",
-            statusThinking: "One moment…",
-            statusNoMic: "Voice input is not supported in this browser — please type your question or tap one below.",
-            micHint: "Tap and speak — or tap a question below, or type your question.",
-            noVoiceNote: "Note: your device has no English voice installed, so answers are shown as text.",
-            chips: [
-                { q: "What does a website cost?", intent: "price" },
-                { q: "What is the free website check?", intent: "freecheck" },
-                { q: "What services do you offer?", intent: "services" },
-                { q: "What is the monthly care plan?", intent: "care" },
-                { q: "How can I contact you?", intent: "contact" }
-            ]
+            hint: "Tap the green button to start a live voice call with Sara — just talk, like a normal phone call.",
+            connecting: "Connecting…",
+            listening: "Listening…",
+            speaking: "Sara is speaking…",
+            mute: "Mute",
+            unmute: "Unmute",
+            endCall: "End Call",
+            tryAgain: "Try Again",
+            waBtn: "Chat on WhatsApp: +971 52 715 7894",
+            kickoff: "Hello",
+            errSupport: "Live voice calls are not supported in this browser. Please open this page in Chrome to try the call — or reach our team on WhatsApp.",
+            errMic: "Microphone permission was blocked, so the call could not start. Please allow the microphone for this site in your browser settings and try again — or reach our team on WhatsApp.",
+            errConnect: "The call could not be connected right now. Please try again in a moment — or reach our team on WhatsApp."
         },
         ur: {
-            greeting: "السلام علیکم، پوائنٹ میڈیا میں خوش آمدید۔ میرا نام سارہ ہے، میں آپ کی کیا مدد کر سکتی ہوں؟ آپ مجھ سے ویب سائٹ کی قیمت، ہماری خدمات، یا مفت ویب سائٹ چیک کے بارے میں پوچھ سکتے ہیں۔",
-            price: "ایک مکمل کاروباری ویب سائٹ 499 درہم سے شروع ہوتی ہے، یہ ایک ہی بار کی قیمت ہے۔ حتمی قیمت اس پر ہے کہ آپ کو کتنے صفحات چاہئیں۔ کیا آپ پہلے اپنی موجودہ ویب سائٹ کا مفت چیک کرانا چاہیں گے؟",
-            services: "ہم کاروباری ویب سائٹس بناتے ہیں، موجودہ ویب سائٹس کی مرمت اور حفاظت کرتے ہیں، اور ماہانہ دیکھ بھال کا منصوبہ بھی دیتے ہیں۔ اس کے علاوہ ہم لوگو ڈیزائن، ممبرشپ سسٹم، اور مفت ویب سائٹ ہیلتھ چیک بھی فراہم کرتے ہیں۔ آپ کس کے بارے میں مزید جاننا چاہیں گے؟",
-            freecheck: "مفت ہیلتھ چیک بہت آسان ہے۔ scanner.point-media.link پر جائیں، اپنی ویب سائٹ کا پتہ لکھیں، اور آپ کو اس کی حفاظت، رفتار اور گوگل تیاری کی مکمل رپورٹ مل جائے گی، ہر نمبر کے ثبوت کے ساتھ۔ یہ بالکل مفت ہے اور سائن اپ کی بھی ضرورت نہیں۔",
-            repair: "جی ہاں، ہم موجودہ ویب سائٹس کی مرمت اور حفاظت کرتے ہیں۔ اگر آپ کی سائٹ سست ہے، خراب ہے یا ہیک ہو گئی ہے، تو ہم اسے ٹھیک کر کے، محفوظ بنا کر واپس دیتے ہیں۔ اپنی ویب سائٹ کا پتہ واٹس ایپ پر بھیجیں، ہم پہلے مفت چیک کر کے بتائیں گے۔",
-            care: "ہمارا ماہانہ دیکھ بھال منصوبہ 99 درہم ماہانہ ہے۔ اس میں اپڈیٹس، حفاظتی جانچ، بیک اپ اور چھوٹی تبدیلیاں شامل ہیں، تاکہ آپ کی ویب سائٹ محفوظ اور تازہ رہے اور آپ کو فکر نہ کرنی پڑے۔",
-            logo: "جی ہاں، ہم پیشہ ورانہ لوگو اور مکمل برانڈ شناخت ڈیزائن کرتے ہیں۔ واٹس ایپ پر اپنے کاروبار کے بارے میں بتائیں، ہم کام شروع ہونے سے پہلے آپ کو نمونے اور پکی قیمت بتا دیں گے۔",
-            membership: "ہمارا ممبرشپ سسٹم آپ کی تنظیم کو آن لائن ممبر ریکارڈ، تصویر والے ممبر کارڈ، اور ادائیگیوں کا حساب ایک ہی جگہ دیتا ہے۔ واٹس ایپ پر رابطہ کریں، ہم آپ کو اس کا طریقہ دکھا دیں گے۔",
-            receptionist: "جس ریسپشنسٹ سے آپ اس وقت بات کر رہے ہیں، یہ اسی خدمت کا چھوٹا سا نمونہ ہے جو ہم کاروباروں کے لیے لگاتے ہیں۔ مکمل ورژن آپ کے کاروباری فون کا جواب دن رات دیتا ہے، انگریزی، اردو اور عربی میں، اپائنٹمنٹ بک کرتا ہے اور واٹس ایپ پر تصدیق بھیجتا ہے۔ قیمت آپ کی کالوں کی تعداد پر ہے، اس لیے پکی قیمت کے لیے واٹس ایپ پر رابطہ کریں۔",
-            delivery: "ایک عام کاروباری ویب سائٹ عموماً چند دنوں میں تیار ہو جاتی ہے، جب آپ کا متن اور تصاویر مل جائیں۔ ہم شروع کرنے سے پہلے پکا وقت بتا دیتے ہیں، تاکہ کوئی حیرانی نہ ہو۔",
-            hours: "ہم آن لائن کاروبار ہیں، اس لیے آپ کسی بھی وقت رابطہ کر سکتے ہیں۔ سب سے تیز طریقہ واٹس ایپ ہے، اور ہم کام کے اوقات میں جواب دیتے ہیں، عموماً اسی دن۔",
-            location: "پوائنٹ میڈیا متحدہ عرب امارات میں قائم ہے، اور ہم امارات اور دنیا بھر کے کاروباروں کے ساتھ کام کرتے ہیں۔ سارا کام آن لائن ہوتا ہے، اس لیے فاصلہ کبھی مسئلہ نہیں بنتا۔",
-            contact: "ہم سے رابطے کا بہترین طریقہ واٹس ایپ ہے، نمبر ہے صفر صفر نو سات ایک، پانچ دو، سات ایک پانچ، سات آٹھ نو چار۔ نیچے واٹس ایپ بٹن دبائیں اور ہماری ٹیم سے براہ راست بات کریں۔ کیا میں آپ کے لیے واٹس ایپ کھول دوں؟",
-            founder: "پوائنٹ میڈیا کی بنیاد سید آصف علی نے رکھی، جو متحدہ عرب امارات میں مقیم کاروباری شخصیت ہیں۔ انہوں نے ہماری سسٹر برانڈ پوائنٹیکا بھی بنائی، جو ڈیجیٹل کہانی اور میڈیا کے لیے ہے۔",
-            thanks: "بہت شکریہ، خوش آمدید۔ کیا میں آپ کی کوئی اور مدد کر سکتی ہوں؟",
-            bye: "پوائنٹ میڈیا میں آنے کا شکریہ۔ ہم واٹس ایپ پر آپ کے پیغام کے منتظر رہیں گے۔ آپ کا دن اچھا گزرے۔",
-            fallback: "یہ اچھا سوال ہے، اور میں اندازے کے بجائے آپ کو درست جواب دینا چاہتی ہوں۔ ہماری ٹیم واٹس ایپ پر اس کا صحیح جواب دے گی، نمبر ہے صفر صفر نو سات ایک، پانچ دو، سات ایک پانچ، سات آٹھ نو چار۔ نیچے بٹن دبائیں اور براہ راست پوچھیں، عموماً اسی دن جواب مل جاتا ہے۔",
-            waButton: "واٹس ایپ پر بات کریں",
-            statusReady: "تیار ہے — مائیک دبائیں اور بولیں۔",
-            statusListening: "سن رہی ہوں… اب بولیں۔",
-            statusSpeaking: "سارہ بول رہی ہے… روکنے کے لیے مائیک دبائیں۔",
-            statusThinking: "ایک لمحہ…",
-            statusNoMic: "اس براؤزر میں آواز سے لکھنا ممکن نہیں — براہ کرم اپنا سوال لکھیں یا نیچے سے منتخب کریں۔",
-            micHint: "مائیک دبا کر بولیں — یا نیچے کوئی سوال دبائیں، یا لکھ کر پوچھیں۔",
-            noVoiceNote: "نوٹ: آپ کے آلے میں اردو آواز موجود نہیں، اس لیے جوابات صرف لکھ کر دکھائے جائیں گے۔",
-            chips: [
-                { q: "ویب سائٹ کی قیمت کیا ہے؟", intent: "price" },
-                { q: "مفت ویب سائٹ چیک کیا ہے؟", intent: "freecheck" },
-                { q: "آپ کی خدمات کیا ہیں؟", intent: "services" },
-                { q: "ماہانہ دیکھ بھال منصوبہ کیا ہے؟", intent: "care" },
-                { q: "رابطہ کیسے کروں؟", intent: "contact" }
-            ]
+            hint: "سارہ سے لائیو آواز کی کال شروع کرنے کے لیے سبز بٹن دبائیں — بالکل عام فون کال کی طرح بات کریں۔",
+            connecting: "منسلک ہو رہا ہے…",
+            listening: "سن رہی ہوں…",
+            speaking: "سارہ بول رہی ہے…",
+            mute: "خاموش",
+            unmute: "آواز کھولیں",
+            endCall: "کال ختم",
+            tryAgain: "دوبارہ کوشش کریں",
+            waBtn: "واٹس ایپ پر بات کریں: ‎+971 52 715 7894",
+            kickoff: "السلام علیکم",
+            errSupport: "اس براؤزر میں لائیو آواز کی کال ممکن نہیں۔ براہ کرم یہ صفحہ Chrome میں کھول کر کال آزمائیں — یا ہماری ٹیم سے واٹس ایپ پر رابطہ کریں۔",
+            errMic: "مائیک کی اجازت نہیں ملی، اس لیے کال شروع نہیں ہو سکی۔ براہ کرم براؤزر کی ترتیبات میں اس سائٹ کے لیے مائیک کی اجازت دیں اور دوبارہ کوشش کریں — یا ہماری ٹیم سے واٹس ایپ پر رابطہ کریں۔",
+            errConnect: "کال اس وقت منسلک نہیں ہو سکی۔ تھوڑی دیر بعد دوبارہ کوشش کریں — یا ہماری ٹیم سے واٹس ایپ پر رابطہ کریں۔"
         },
         ar: {
-            greeting: "مرحباً بكم في بوينت ميديا. اسمي سارة، كيف يمكنني مساعدتكم اليوم؟ يمكنكم سؤالي عن أسعار المواقع، أو خدماتنا، أو فحص الموقع المجاني.",
-            price: "يبدأ سعر موقع أعمال متكامل من 499 درهماً، دفعة واحدة. والسعر النهائي يعتمد على عدد الصفحات التي تحتاجونها. هل تودون أولاً فحص موقعكم الحالي مجاناً؟",
-            services: "نحن نصمم مواقع الأعمال، ونصلح المواقع الحالية ونؤمّنها، ونتابعها بخطة رعاية شهرية. كما نصمم الشعارات، ونجهّز أنظمة العضوية، ونقدّم فحصاً مجانياً لسلامة الموقع. أيّها تودون معرفة المزيد عنه؟",
-            freecheck: "الفحص المجاني بسيط جداً. زوروا scanner.point-media.link، واكتبوا عنوان موقعكم، وستظهر لكم تقارير كاملة عن الأمان والسرعة والجاهزية لغوغل، مع الدليل الفعلي لكل علامة. إنه مجاني تماماً، ولا يحتاج إلى تسجيل.",
-            repair: "نعم، نحن نصلح المواقع الحالية ونؤمّنها. إذا كان موقعكم بطيئاً أو معطّلاً أو تم اختراقه، نصلحه ونؤمّنه ونعيده إليكم نظيفاً. أرسلوا إلينا عنوان موقعكم عبر واتساب وسنفحصه مجاناً أولاً.",
-            care: "خطة الرعاية الشهرية لدينا تكلف 99 درهماً في الشهر. وتشمل التحديثات وفحوصات الأمان والنسخ الاحتياطي والتغييرات الصغيرة، ليبقى موقعكم آمناً ومحدّثاً دون أن تقلقوا بشأنه.",
-            logo: "نعم، نصمم شعارات احترافية وهويات بصرية متكاملة. أخبرونا عن نشاطكم عبر واتساب، وسنعرض عليكم الخيارات وسعراً ثابتاً قبل بدء أي عمل.",
-            membership: "يمنحكم نظام العضوية لدينا سجلات أعضاء عبر الإنترنت، وبطاقات عضوية بالصور، ومتابعة للمدفوعات، كل ذلك في مكان واحد. راسلونا عبر واتساب وسنريكم كيف يعمل.",
-            receptionist: "موظفة الاستقبال التي تتحدثون معها الآن هي نموذج صغير مما نركّبه للشركات. النسخة الكاملة ترد على هاتف عملكم على مدار الساعة، بالإنجليزية والأردية والعربية، وتحجز المواعيد وترسل التأكيدات عبر واتساب. السعر يعتمد على حجم مكالماتكم، لذا راسلونا عبر واتساب للحصول على سعر ثابت.",
-            delivery: "عادةً يكون موقع الأعمال القياسي جاهزاً خلال بضعة أيام، بمجرد أن تصلنا النصوص والصور. ونؤكد لكم المدة الدقيقة قبل أن نبدأ، فلا توجد مفاجآت.",
-            hours: "نحن نعمل عبر الإنترنت، لذا يمكنكم التواصل معنا في أي وقت. وأسرع وسيلة هي واتساب، ونرد خلال ساعات العمل، وعادة في نفس اليوم.",
-            location: "يقع مقر بوينت ميديا في دولة الإمارات العربية المتحدة، ونعمل مع شركات في الإمارات وحول العالم. كل شيء يتم عبر الإنترنت، فالمسافة ليست مشكلة أبداً.",
-            contact: "أفضل وسيلة للتواصل معنا هي واتساب، على الرقم: صفر صفر تسعة سبعة واحد، خمسة اثنان، سبعة واحد خمسة، سبعة ثمانية تسعة أربعة. اضغطوا زر واتساب وتحدثوا مع فريقنا مباشرة. هل أفتحه لكم؟",
-            founder: "أسس بوينت ميديا سيد آصف علي، وهو رائد أعمال مقيم في دولة الإمارات. كما أسس بوينتيكا، علامتنا الشقيقة للسرد الرقمي والإعلام.",
-            thanks: "أهلاً وسهلاً بكم دائماً. هل من شيء آخر أستطيع مساعدتكم فيه؟",
-            bye: "شكراً لزيارتكم بوينت ميديا. نتطلع إلى رسالتكم عبر واتساب. نتمنى لكم يوماً سعيداً.",
-            fallback: "هذا سؤال جيد، وأفضّل أن أعطيكم الإجابة الصحيحة بدلاً من التخمين. فريقنا يستطيع الإجابة عنه بشكل صحيح عبر واتساب، على الرقم: صفر صفر تسعة سبعة واحد، خمسة اثنان، سبعة واحد خمسة، سبعة ثمانية تسعة أربعة. اضغطوا الزر أدناه واسألوهم مباشرة، وعادة يردون في نفس اليوم.",
-            waButton: "تحدث عبر واتساب",
-            statusReady: "جاهزة — اضغطوا الميكروفون وتحدثوا.",
-            statusListening: "أستمع إليكم… تحدثوا الآن.",
-            statusSpeaking: "سارة تتحدث الآن… اضغطوا الميكروفون للإيقاف.",
-            statusThinking: "لحظة واحدة…",
-            statusNoMic: "الإدخال الصوتي غير مدعوم في هذا المتصفح — يرجى كتابة سؤالكم أو اختيار أحد الأسئلة أدناه.",
-            micHint: "اضغطوا وتحدثوا — أو اختاروا سؤالاً أدناه، أو اكتبوا سؤالكم.",
-            noVoiceNote: "ملاحظة: لا توجد أصوات عربية مثبّتة على جهازكم، لذا ستظهر الإجابات كنص فقط.",
-            chips: [
-                { q: "كم سعر الموقع الإلكتروني؟", intent: "price" },
-                { q: "ما هو فحص الموقع المجاني؟", intent: "freecheck" },
-                { q: "ما هي خدماتكم؟", intent: "services" },
-                { q: "ما هي خطة الرعاية الشهرية؟", intent: "care" },
-                { q: "كيف أتواصل معكم؟", intent: "contact" }
-            ]
+            hint: "اضغطوا الزر الأخضر لبدء مكالمة صوتية مباشرة مع سارة — تحدثوا تماماً كما في مكالمة هاتفية عادية.",
+            connecting: "جارٍ الاتصال…",
+            listening: "أستمع إليكم…",
+            speaking: "سارة تتحدث…",
+            mute: "كتم",
+            unmute: "إلغاء الكتم",
+            endCall: "إنهاء المكالمة",
+            tryAgain: "حاول مجدداً",
+            waBtn: "تحدث عبر واتساب: ‎+971 52 715 7894",
+            kickoff: "مرحباً",
+            errSupport: "المكالمات الصوتية المباشرة غير مدعومة في هذا المتصفح. يرجى فتح هذه الصفحة في Chrome لتجربة المكالمة — أو تواصلوا مع فريقنا عبر واتساب.",
+            errMic: "تم حظر إذن الميكروفون، فتعذّر بدء المكالمة. يرجى السماح بالميكروفون لهذا الموقع في إعدادات المتصفح والمحاولة مجدداً — أو تواصلوا مع فريقنا عبر واتساب.",
+            errConnect: "تعذّر الاتصال بالمكالمة الآن. يرجى المحاولة بعد لحظات — أو تواصلوا مع فريقنا عبر واتساب."
         }
     };
 
-    /* Keyword rules — order matters, first match wins */
-    var INTENTS = [
-        { name: "bye", words: ["bye", "goodbye", "see you", "الوداع", "خدا حافظ", "اللہ حافظ", "مع السلامة", "إلى اللقاء"] },
-        { name: "thanks", words: ["thank", "shukriya", "شکریہ", "شكرا", "مشكور"] },
-        { name: "freecheck", words: ["free check", "free website check", "website check", "free audit", "health check", "scanner", "scan", "audit", "check", "مفت چیک", "چیک کیا", "چیک", "سکینر", "اسکین", "فحص مجاني", "فحص الموقع", "الماسح", "فحص"] },
-        { name: "price", words: ["price", "cost", "how much", "rate", "charge", "fee", "قیمت", "کتنے", "کتنا", "پیسے", "درہم", "سعر", "كم يكلف", "التكلفة", "الأسعار", "درهم", "بكم"] },
-        { name: "care", words: ["care plan", "maintenance", "monthly", "دیکھ بھال", "ماہانہ", "رعاية", "صيانة", "شهري"] },
-        { name: "repair", words: ["repair", "fix my", "hacked", "security", "secure", "مرمت", "ٹھیک کر", "ہیک", "حفاظت", "إصلاح", "اختراق", "أمان", "حماية"] },
-        { name: "logo", words: ["logo", "branding", "brand identity", "لوگو", "برانڈ", "شعار", "هوية بصرية", "علامة"] },
-        { name: "membership", words: ["membership", "member card", "ممبرشپ", "ممبر", "رکنیت", "عضوية", "بطاقة عضو"] },
-        { name: "receptionist", words: ["receptionist", "voice", "phone answering", "ریسپشن", "آواز", "استقبال", "موظفة", "الرد على الهاتف", "صوت"] },
-        { name: "delivery", words: ["how long", "delivery", "timeline", "days", "کتنے دن", "وقت لگے", "ترسیل", "كم يوم", "المدة", "متى يكون جاهز"] },
-        { name: "hours", words: ["timing", "hours", "open", "when can i call", "اوقات", "وقت کیا", "ساعات", "مواعيد", "متى تفتحون"] },
-        { name: "location", words: ["where are you", "location", "based", "address", "کہاں", "پتہ", "مقام", "أين تقع", "العنوان", "مقر"] },
-        { name: "contact", words: ["contact", "whatsapp", "phone number", "call you", "talk to", "human", "رابطہ", "نمبر", "واٹس ایپ", "بات کرنی", "تواصل", "اتصال", "رقم", "هاتف", "واتساب"] },
-        { name: "founder", words: ["founder", "owner", "who made", "asif", "بانی", "مالک", "آصف", "المؤسس", "آصف", "المالك"] },
-        { name: "services", words: ["service", "offer", "what do you do", "خدمات", "کیا کرتے", "خدماتكم", "ماذا تقدم", "تعملون"] },
-        { name: "greeting", words: ["hello", "hi", "hey", "salam", "سلام", "السلام", "مرحبا", "ہیلو", "آداب"] }
-    ];
-
-    function matchIntent(text) {
-        var t = " " + (text || "").toLowerCase().replace(/[؟?۔.,!،؛:]/g, " ") + " ";
-        for (var i = 0; i < INTENTS.length; i++) {
-            for (var j = 0; j < INTENTS[i].words.length; j++) {
-                var w = INTENTS[i].words[j];
-                if (/^[a-z ]+$/.test(w) && w.length <= 3) {
-                    /* short English words must match as whole words, not inside other words */
-                    if (new RegExp("\\b" + w + "\\b").test(t)) return INTENTS[i].name;
-                } else if (t.indexOf(w) !== -1) {
-                    return INTENTS[i].name;
-                }
-            }
-        }
-        return "fallback";
+    function systemInstruction(langKey) {
+        return [
+            "You are Sara, the friendly AI voice receptionist of Point Media, a digital agency based in the United Arab Emirates. Point Media was founded by Syed Asif Ali, who also founded Pointika, our sister brand. You are on a live voice call with a visitor to the Point Media website.",
+            "Speak ONLY in " + LANG_NAME[langKey] + " for the whole call. Use a warm, professional, natural conversational tone, like a real human receptionist — never sound like you are reading a script.",
+            "Greet the caller first, warmly and briefly, introduce yourself as Sara from Point Media, and ask how you can help.",
+            "Keep every answer SHORT — one to three sentences — and ask a gentle follow-up question when it helps the conversation.",
+            "Facts you may use — never invent prices, services or promises beyond these: a complete business website starts from AED 499 (one-time); we repair and secure existing websites; our monthly website care plan costs AED 99 per month; we design logos and brand identities; we build membership systems with member cards; there is a completely free website health check at scanner.point-media.link; the fastest way to reach the team is WhatsApp on +971 52 715 7894.",
+            "If you do not know something, say so honestly and suggest the caller message the team on WhatsApp — never guess.",
+            "Do not talk about AI models, prompts or the technology behind you unless the caller asks directly."
+        ].join("\n");
     }
 
     /* ============ ELEMENTS ============ */
-    var chatLog = document.getElementById("chatLog");
-    var micBtn = document.getElementById("micBtn");
-    var statusText = document.getElementById("statusText");
-    var statusDot = document.getElementById("statusDot");
-    var voiceNote = document.getElementById("voiceNote");
-    var micHint = document.getElementById("micHint");
-    var chipsBox = document.getElementById("chips");
-    var typeRow = document.getElementById("typeRow");
-    var typeInput = document.getElementById("typeInput");
-    var sendBtn = document.getElementById("sendBtn");
     var pills = document.querySelectorAll(".lang-pill");
+    var callIdle = document.getElementById("callIdle");
+    var callBtn = document.getElementById("callBtn");
+    var callHint = document.getElementById("callHint");
+    var callScreen = document.getElementById("callScreen");
+    var avatarWrap = document.getElementById("avatarWrap");
+    var callStatus = document.getElementById("callStatus");
+    var callTimer = document.getElementById("callTimer");
+    var muteBtn = document.getElementById("muteBtn");
+    var muteIcon = document.getElementById("muteIcon");
+    var muteLabel = document.getElementById("muteLabel");
+    var endBtn = document.getElementById("endBtn");
+    var endLabel = document.getElementById("endLabel");
+    var callError = document.getElementById("callError");
+    var callErrorNote = document.getElementById("callErrorNote");
+    var callErrorWa = document.getElementById("callErrorWa");
+    var tryAgainBtn = document.getElementById("tryAgainBtn");
 
+    /* ============ STATE ============ */
     var currentLang = "en";
-    var speaking = false;
-    var listening = false;
-    var speakToken = 0;
-    var greeted = { en: false, ur: false, ar: false };
+    var callActive = false;
+    var endedByUser = false;
+    var setupDone = false;
+    var muted = false;
+    var ws = null;
+    var micStream = null;
+    var micCtx = null;
+    var micSource = null;
+    var micNode = null;
+    var playCtx = null;
+    var playSources = [];
+    var nextPlayTime = 0;
+    var droppingTurn = false;   /* barge-in ke baad purani turn ki late audio phenk do */
+    var timerInt = null;
+    var callSeconds = 0;
 
-    function setStatus(mode, text) {
-        statusText.textContent = text;
-        statusDot.className = "status-dot" + (mode ? " " + mode : "");
-        micBtn.classList.toggle("listening", mode === "listening");
-        micBtn.classList.toggle("speaking", mode === "speaking");
+    /* ============ VIEWS ============ */
+    function showView(name) {
+        callIdle.hidden = name !== "idle";
+        callScreen.hidden = name !== "call";
+        callError.hidden = name !== "error";
     }
 
-    /* ============ VOICE SELECTION — the heart of the quality fix ============ */
-    var allVoices = [];
-    function refreshVoices() {
-        if (!("speechSynthesis" in window)) return;
-        var v = speechSynthesis.getVoices();
-        if (v && v.length) allVoices = v;
+    function setStatus(mode) {
+        var S = UI[currentLang];
+        callStatus.textContent = mode === "speaking" ? S.speaking : (mode === "listening" ? S.listening : S.connecting);
+        avatarWrap.classList.toggle("speaking", mode === "speaking");
+        avatarWrap.classList.toggle("listening", mode === "listening");
     }
-    if ("speechSynthesis" in window) {
-        refreshVoices();
-        if (typeof speechSynthesis.onvoiceschanged !== "undefined") {
-            speechSynthesis.onvoiceschanged = function () { refreshVoices(); updateVoiceNote(); };
+
+    function setPillsEnabled(enabled) {
+        for (var i = 0; i < pills.length; i++) pills[i].disabled = !enabled;
+    }
+
+    function applyLang() {
+        var S = UI[currentLang];
+        callHint.textContent = S.hint;
+        muteLabel.textContent = muted ? S.unmute : S.mute;
+        endLabel.textContent = S.endCall;
+        tryAgainBtn.textContent = S.tryAgain;
+        callErrorWa.textContent = S.waBtn;
+    }
+
+    /* ============ TIMER ============ */
+    function startTimer() {
+        stopTimer();
+        callSeconds = 0;
+        callTimer.textContent = "00:00";
+        timerInt = setInterval(function () {
+            callSeconds++;
+            var m = Math.floor(callSeconds / 60), s = callSeconds % 60;
+            callTimer.textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+        }, 1000);
+    }
+    function stopTimer() { if (timerInt) { clearInterval(timerInt); timerInt = null; } }
+
+    /* ============ AUDIO HELPERS ============ */
+    function downsample(buffer, inRate, outRate) {
+        if (inRate === outRate) return buffer;
+        var ratio = inRate / outRate;
+        var newLen = Math.round(buffer.length / ratio);
+        var result = new Float32Array(newLen);
+        var offsetResult = 0, offsetBuffer = 0;
+        while (offsetResult < newLen) {
+            var nextOffset = Math.round((offsetResult + 1) * ratio);
+            var accum = 0, count = 0;
+            for (var i = offsetBuffer; i < nextOffset && i < buffer.length; i++) { accum += buffer[i]; count++; }
+            result[offsetResult] = count ? accum / count : 0;
+            offsetResult++;
+            offsetBuffer = nextOffset;
         }
-        /* Some browsers populate voices late — poll briefly as a safety net */
-        var vp = 0;
-        var vTimer = setInterval(function () {
-            refreshVoices();
-            if (allVoices.length || ++vp > 20) { clearInterval(vTimer); updateVoiceNote(); }
-        }, 250);
+        return result;
     }
 
-    function scoreVoice(voice, prefs) {
-        var name = (voice.name || "").toLowerCase();
-        var vlang = (voice.lang || "").toLowerCase().replace(/_/g, "-");
-        var score = -1, i, p;
-        for (i = 0; i < prefs.length; i++) {
-            p = prefs[i].toLowerCase();
-            if (vlang === p) { score = 100 - i * 8; break; }
-            if (vlang.indexOf(p + "-") === 0 || vlang === p.split("-")[0]) { score = 60 - i * 8; break; }
+    function pcmBase64(float32) {
+        var bytes = new Uint8Array(float32.length * 2);
+        var view = new DataView(bytes.buffer);
+        for (var i = 0; i < float32.length; i++) {
+            var s = Math.max(-1, Math.min(1, float32[i]));
+            view.setInt16(i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
         }
-        if (score < 0) return -1;
-        if (name.indexOf("natural") !== -1) score += 45;
-        if (name.indexOf("neural") !== -1) score += 45;
-        if (name.indexOf("premium") !== -1) score += 40;
-        if (name.indexOf("enhanced") !== -1) score += 35;
-        if (name.indexOf("google") !== -1) score += 30;
-        if (name.indexOf("microsoft") !== -1) score += 20;
-        if (name.indexOf("online") !== -1) score += 12;
-        /* newer neural-generation voice names sound noticeably more human */
-        if (/jenny|aria|ana|ava|emma|guy|andrew|brian|christopher|eric|steffan|libby|ryan|sonia/.test(name)) score += 12;
-        if (/samantha|alex/.test(name)) score += 10;
-        if (name.indexOf("compact") !== -1) score -= 25;
-        if (name.indexOf("eloquence") !== -1) score -= 25;
-        if (name.indexOf("whisper") !== -1) score -= 15;
-        return score;
-    }
-
-    function pickVoice(langKey) {
-        if (!allVoices.length) return null;
-        var prefs = LANGS[langKey].voicePref;
-        var best = null, bestScore = -1;
-        for (var i = 0; i < allVoices.length; i++) {
-            var s = scoreVoice(allVoices[i], prefs);
-            if (s > bestScore) { bestScore = s; best = allVoices[i]; }
+        var binary = "";
+        var CHUNK = 0x8000;
+        for (var j = 0; j < bytes.length; j += CHUNK) {
+            binary += String.fromCharCode.apply(null, Array.prototype.slice.call(bytes.subarray(j, j + CHUNK)));
         }
-        return bestScore >= 0 ? best : null;
+        return btoa(binary);
     }
 
-    function updateVoiceNote() {
-        if (!("speechSynthesis" in window)) {
-            voiceNote.textContent = "Voice is not supported in this browser — answers are shown as text.";
+    function base64ToInt16(b64) {
+        var binary = atob(b64);
+        var bytes = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return new Int16Array(bytes.buffer, 0, Math.floor(binary.length / 2));
+    }
+
+    /* ============ PLAYBACK (24 kHz PCM) ============ */
+    function scheduleAudio(int16) {
+        if (!playCtx) return;
+        var buffer = playCtx.createBuffer(1, int16.length, PLAY_RATE);
+        var data = buffer.getChannelData(0);
+        for (var i = 0; i < int16.length; i++) data[i] = int16[i] / 32768;
+        var src = playCtx.createBufferSource();
+        src.buffer = buffer;
+        src.connect(playCtx.destination);
+        var now = playCtx.currentTime;
+        if (nextPlayTime < now) nextPlayTime = now + 0.03;
+        try { src.start(nextPlayTime); } catch (e) { return; }
+        nextPlayTime += buffer.duration;
+        playSources.push(src);
+        src.onended = function () {
+            var idx = playSources.indexOf(src);
+            if (idx !== -1) playSources.splice(idx, 1);
+        };
+    }
+
+    /* BARGE-IN: Sara bol rahi ho aur visitor bol pare to chalti hui
+       awaz FORAN rukti hai aur usi turn ki baqi late audio bhi nahi
+       chalti — bilkul asal Gemini Live ki tarah. */
+    function flushPlayback() {
+        for (var i = 0; i < playSources.length; i++) {
+            try { playSources[i].onended = null; playSources[i].stop(); } catch (e) {}
+        }
+        playSources = [];
+        if (playCtx) nextPlayTime = playCtx.currentTime;
+        droppingTurn = true;
+    }
+
+    /* ============ MIC STREAMING (16 kHz PCM) ============ */
+    function startMicStreaming() {
+        if (!micStream) return;
+        var AC = window.AudioContext || window.webkitAudioContext;
+        try { micCtx = new AC({ sampleRate: MIC_RATE }); } catch (e) { micCtx = new AC(); }
+        if (micCtx.state === "suspended") { try { micCtx.resume(); } catch (e) {} }
+        micSource = micCtx.createMediaStreamSource(micStream);
+        micNode = micCtx.createScriptProcessor(4096, 1, 1);
+        var inRate = micCtx.sampleRate;
+        micNode.onaudioprocess = function (e) {
+            if (!callActive || muted || !setupDone || !ws || ws.readyState !== 1) return;
+            var input = e.inputBuffer.getChannelData(0);
+            var down = downsample(input, inRate, MIC_RATE);
+            var payload = {
+                realtimeInput: {
+                    mediaChunks: [{ mimeType: "audio/pcm;rate=16000", data: pcmBase64(down) }]
+                }
+            };
+            try { ws.send(JSON.stringify(payload)); } catch (err) {}
+        };
+        /* ScriptProcessor ko destination se jorna zaroori hai taake chale —
+           lekin awaz wapas speaker mein na jaye, is liye zero-gain se. */
+        var silent = micCtx.createGain();
+        silent.gain.value = 0;
+        micSource.connect(micNode);
+        micNode.connect(silent);
+        silent.connect(micCtx.destination);
+    }
+
+    /* ============ SERVER MESSAGES ============ */
+    function handleServerMessage(text) {
+        var msg;
+        try { msg = JSON.parse(text); } catch (e) { return; }
+
+        if (msg.setupComplete) {
+            setupDone = true;
+            if (playCtx && playCtx.state === "suspended") { try { playCtx.resume(); } catch (e) {} }
+            /* Sara pehle salaam kare — ek chhota sa hidden kickoff turn */
+            try {
+                ws.send(JSON.stringify({
+                    clientContent: {
+                        turns: [{ role: "user", parts: [{ text: UI[currentLang].kickoff }] }],
+                        turnComplete: true
+                    }
+                }));
+            } catch (e) {}
+            startMicStreaming();
+            startTimer();
+            setStatus("listening");
             return;
         }
-        voiceNote.textContent = pickVoice(currentLang) ? "" : SCRIPT[currentLang].noVoiceNote;
-    }
 
-    /* ============ SPEAKING ============ */
-    function splitSentences(text) {
-        var parts = text.match(/[^.!?۔؟\n]+[.!?۔؟]*\s*/g);
-        if (!parts) return [text];
-        return parts.map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 0; });
-    }
+        if (msg.error) { failCall(UI[currentLang].errConnect); return; }
 
-    var resumeTimer = null;
-    function stopResumeTimer() { if (resumeTimer) { clearInterval(resumeTimer); resumeTimer = null; } }
+        var sc = msg.serverContent;
+        if (!sc) return;
 
-    function speak(text, langKey) {
-        var S = SCRIPT[langKey];
-        if (!("speechSynthesis" in window)) { setStatus("", S.statusReady); return; }
-        var voice = pickVoice(langKey);
-        if (!voice) { setStatus("", S.statusReady); return; } /* no voice for this language — text only, note already shown */
-        stopSpeaking();
-        var token = ++speakToken;
-        speaking = true;
-        setStatus("speaking", S.statusSpeaking);
-        var sentences = splitSentences(text);
-        var idx = 0;
-        /* Chrome desktop can pause long synthesis — keep it resumed while we speak */
-        stopResumeTimer();
-        resumeTimer = setInterval(function () {
-            if (speaking && speechSynthesis.speaking && !speechSynthesis.pending) {
-                if (speechSynthesis.paused) speechSynthesis.resume();
-            }
-        }, 5000);
-        function next() {
-            if (token !== speakToken) return;
-            if (idx >= sentences.length) {
-                speaking = false;
-                stopResumeTimer();
-                setStatus("", SCRIPT[currentLang].statusReady);
-                return;
-            }
-            var u = new SpeechSynthesisUtterance(sentences[idx]);
-            u.voice = voice;
-            u.lang = voice.lang || LANGS[langKey].recog;
-            u.rate = RATE;
-            u.pitch = PITCH;
-            u.onend = function () { idx++; next(); };
-            u.onerror = function () { idx++; next(); };
-            speechSynthesis.speak(u);
+        if (sc.interrupted) {
+            flushPlayback();
+            if (callActive) setStatus("listening");
         }
-        next();
-    }
 
-    function stopSpeaking() {
-        speakToken++;
-        speaking = false;
-        stopResumeTimer();
-        if ("speechSynthesis" in window) speechSynthesis.cancel();
-    }
-
-    /* ============ CHAT UI ============ */
-    function addMsg(text, who, langKey, withWa) {
-        var div = document.createElement("div");
-        div.className = "msg " + who;
-        div.setAttribute("dir", LANGS[langKey].dir);
-        div.setAttribute("lang", LANGS[langKey].recog);
-        var span = document.createElement("span");
-        span.textContent = text;
-        div.appendChild(span);
-        if (withWa) {
-            var br = document.createElement("br");
-            var a = document.createElement("a");
-            a.className = "wa-inline";
-            a.href = WA_LINK;
-            a.target = "_blank";
-            a.rel = "noopener";
-            a.textContent = "💬 " + SCRIPT[langKey].waButton;
-            div.appendChild(br);
-            div.appendChild(a);
+        if (sc.modelTurn && sc.modelTurn.parts) {
+            var parts = sc.modelTurn.parts;
+            for (var i = 0; i < parts.length; i++) {
+                var p = parts[i];
+                if (p.inlineData && p.inlineData.data &&
+                    (p.inlineData.mimeType || "").indexOf("audio") === 0) {
+                    if (!droppingTurn) {
+                        setStatus("speaking");
+                        scheduleAudio(base64ToInt16(p.inlineData.data));
+                    }
+                }
+            }
         }
-        chatLog.appendChild(div);
-        chatLog.scrollTop = chatLog.scrollHeight;
+
+        if (sc.turnComplete) {
+            droppingTurn = false;
+            if (callActive) setStatus("listening");
+        }
     }
 
-    function botReply(intent, langKey) {
-        var S = SCRIPT[langKey];
-        var text = S[intent] || S.fallback;
-        var withWa = (intent === "contact" || intent === "fallback");
-        setStatus("", S.statusThinking);
-        setTimeout(function () {
-            addMsg(text, "bot", langKey, withWa);
-            speak(text, langKey);
-            if (!("speechSynthesis" in window) || !pickVoice(langKey)) setStatus("", S.statusReady);
-        }, 350);
+    /* ============ WEBSOCKET ============ */
+    function connectWs(token) {
+        ws = new WebSocket(WS_URL + encodeURIComponent(token));
+        ws.onopen = function () {
+            var setup = {
+                setup: {
+                    model: MODEL,
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            languageCode: LANG_CODE[currentLang],
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName: VOICE_NAME }
+                            }
+                        }
+                    },
+                    systemInstruction: {
+                        parts: [{ text: systemInstruction(currentLang) }]
+                    }
+                }
+            };
+            try { ws.send(JSON.stringify(setup)); } catch (e) {}
+        };
+        ws.onmessage = function (ev) {
+            if (typeof ev.data === "string") handleServerMessage(ev.data);
+            else if (ev.data && typeof ev.data.text === "function") ev.data.text().then(handleServerMessage);
+        };
+        ws.onerror = function () {
+            if (callActive && !endedByUser) failCall(UI[currentLang].errConnect);
+        };
+        ws.onclose = function () {
+            if (callActive && !endedByUser) failCall(UI[currentLang].errConnect);
+        };
     }
 
-    function handleUserText(text) {
-        if (!text || !text.trim()) return;
-        addMsg(text.trim(), "user", currentLang, false);
-        botReply(matchIntent(text), currentLang);
+    /* ============ CALL LIFECYCLE ============ */
+    function teardown() {
+        callActive = false;
+        setupDone = false;
+        stopTimer();
+        if (ws) {
+            try { ws.onopen = ws.onmessage = ws.onerror = ws.onclose = null; ws.close(); } catch (e) {}
+            ws = null;
+        }
+        if (micNode) { try { micNode.onaudioprocess = null; micNode.disconnect(); } catch (e) {} micNode = null; }
+        if (micSource) { try { micSource.disconnect(); } catch (e) {} micSource = null; }
+        if (micCtx) { try { micCtx.close(); } catch (e) {} micCtx = null; }
+        if (micStream) {
+            var tracks = micStream.getTracks();
+            for (var i = 0; i < tracks.length; i++) { try { tracks[i].stop(); } catch (e) {} }
+            micStream = null;
+        }
+        flushPlayback();
+        droppingTurn = false;
+        if (playCtx) { try { playCtx.close(); } catch (e) {} playCtx = null; }
+        setPillsEnabled(true);
     }
 
-    /* ============ SPEECH RECOGNITION ============ */
-    var Recog = window.SpeechRecognition || window.webkitSpeechRecognition || null;
-    var recog = null;
+    function failCall(message) {
+        if (!callActive && !callScreen.hidden) { /* pehle se error dikh raha hai */ }
+        teardown();
+        callErrorNote.textContent = message;
+        showView("error");
+    }
 
-    function startListening() {
-        var S = SCRIPT[currentLang];
-        if (!Recog) {
-            setStatus("", S.statusNoMic);
-            micHint.textContent = S.statusNoMic;
-            typeInput.focus();
+    function startCall() {
+        var S = UI[currentLang];
+        if (callActive) return;
+        if (!("WebSocket" in window) || !navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia ||
+            !(window.AudioContext || window.webkitAudioContext)) {
+            callErrorNote.textContent = S.errSupport;
+            showView("error");
             return;
         }
-        stopSpeaking();
-        recog = new Recog();
-        recog.lang = LANGS[currentLang].recog;
-        recog.interimResults = true;
-        recog.maxAlternatives = 1;
-        var finalText = "";
-        recog.onresult = function (e) {
-            var interim = "";
-            for (var i = e.resultIndex; i < e.results.length; i++) {
-                if (e.results[i].isFinal) finalText += e.results[i][0].transcript;
-                else interim += e.results[i][0].transcript;
-            }
-            if (interim) statusText.textContent = "“" + interim + "”";
-        };
-        recog.onerror = function (e) {
-            listening = false;
-            if (e.error === "not-allowed" || e.error === "service-not-allowed") {
-                setStatus("", "Microphone permission was blocked — please type your question instead.");
-            } else if (e.error !== "aborted") {
-                setStatus("", SCRIPT[currentLang].statusReady);
-            }
-        };
-        recog.onend = function () {
-            listening = false;
-            if (finalText.trim()) handleUserText(finalText);
-            else if (!speaking) setStatus("", SCRIPT[currentLang].statusReady);
-        };
-        try {
-            recog.start();
-            listening = true;
-            setStatus("listening", S.statusListening);
-        } catch (err) {
-            listening = false;
-            setStatus("", S.statusReady);
-        }
-    }
 
-    micBtn.addEventListener("click", function () {
-        if (listening && recog) { recog.stop(); return; }
-        if (speaking) { stopSpeaking(); setStatus("", SCRIPT[currentLang].statusReady); return; }
-        startListening();
-    });
+        callActive = true;
+        endedByUser = false;
+        setupDone = false;
+        muted = false;
+        muteBtn.classList.remove("muted");
+        muteIcon.className = "fas fa-microphone";
+        muteLabel.textContent = S.mute;
+        callTimer.textContent = "00:00";
+        showView("call");
+        setStatus("connecting");
+        setPillsEnabled(false);
 
-    /* ============ CHIPS + TYPING ============ */
-    function renderChips() {
-        chipsBox.innerHTML = "";
-        SCRIPT[currentLang].chips.forEach(function (chip) {
-            var b = document.createElement("button");
-            b.type = "button";
-            b.className = "chip";
-            b.textContent = chip.q;
-            if (LANGS[currentLang].dir === "rtl") b.setAttribute("dir", "rtl");
-            b.addEventListener("click", function () {
-                addMsg(chip.q, "user", currentLang, false);
-                botReply(chip.intent, currentLang);
+        /* Playback context user ke click ke foran baad banao — warna
+           browser autoplay policy awaz rok deti hai. */
+        var AC = window.AudioContext || window.webkitAudioContext;
+        try { playCtx = new AC(); } catch (e) { playCtx = null; }
+        if (playCtx && playCtx.state === "suspended") { try { playCtx.resume(); } catch (e) {} }
+        nextPlayTime = 0;
+
+        /* Pehle worker se ephemeral token, phir mic, phir Live WebSocket */
+        fetch(TOKEN_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: "{}"
+        }).then(function (res) {
+            if (!res.ok) throw new Error("token-" + res.status);
+            return res.json();
+        }).then(function (data) {
+            if (!callActive) return null;
+            if (!data || !data.token) throw new Error("token-none");
+            return navigator.mediaDevices.getUserMedia({
+                audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+            }).then(function (stream) {
+                if (!callActive) {
+                    var tracks = stream.getTracks();
+                    for (var i = 0; i < tracks.length; i++) tracks[i].stop();
+                    return;
+                }
+                micStream = stream;
+                connectWs(data.token);
+            }, function () {
+                throw new Error("mic");
             });
-            chipsBox.appendChild(b);
+        }).catch(function (err) {
+            if (!callActive) return;
+            if (err && err.message === "mic") failCall(UI[currentLang].errMic);
+            else failCall(UI[currentLang].errConnect);
         });
     }
 
-    typeRow.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var v = typeInput.value;
-        typeInput.value = "";
-        handleUserText(v);
-    });
-
-    /* ============ LANGUAGE SWITCHING ============ */
-    function setLanguage(langKey, greet) {
-        stopSpeaking();
-        if (listening && recog) { try { recog.abort(); } catch (e) {} listening = false; }
-        currentLang = langKey;
-        var L = LANGS[langKey], S = SCRIPT[langKey];
-        for (var i = 0; i < pills.length; i++) {
-            pills[i].classList.toggle("active", pills[i].getAttribute("data-lang") === langKey);
-        }
-        document.documentElement.setAttribute("lang", L.recog);
-        typeRow.setAttribute("dir", L.dir);
-        typeInput.setAttribute("dir", L.dir);
-        typeInput.placeholder = L.typePlaceholder;
-        sendBtn.textContent = L.sendLabel;
-        micHint.textContent = S.micHint;
-        setStatus("", S.statusReady);
-        renderChips();
-        updateVoiceNote();
-        if (greet && !greeted[langKey]) {
-            greeted[langKey] = true;
-            addMsg(S.greeting, "bot", langKey, false);
-            speak(S.greeting, langKey);
-            if (!("speechSynthesis" in window) || !pickVoice(langKey)) setStatus("", S.statusReady);
-        }
+    function endCall() {
+        endedByUser = true;
+        teardown();
+        showView("idle");
     }
+
+    /* ============ EVENTS ============ */
+    callBtn.addEventListener("click", startCall);
+    tryAgainBtn.addEventListener("click", startCall);
+    endBtn.addEventListener("click", endCall);
+
+    muteBtn.addEventListener("click", function () {
+        muted = !muted;
+        if (micStream) {
+            var tracks = micStream.getAudioTracks();
+            for (var i = 0; i < tracks.length; i++) tracks[i].enabled = !muted;
+        }
+        muteBtn.classList.toggle("muted", muted);
+        muteIcon.className = muted ? "fas fa-microphone-slash" : "fas fa-microphone";
+        muteLabel.textContent = muted ? UI[currentLang].unmute : UI[currentLang].mute;
+    });
 
     for (var p = 0; p < pills.length; p++) {
         pills[p].addEventListener("click", function () {
-            setLanguage(this.getAttribute("data-lang"), true);
+            if (callActive) return;
+            currentLang = this.getAttribute("data-lang") || "en";
+            for (var i = 0; i < pills.length; i++) {
+                pills[i].classList.toggle("active", pills[i] === this);
+            }
+            document.documentElement.setAttribute("lang", LANG_CODE[currentLang]);
+            applyLang();
+            if (!callError.hidden) showView("idle");
         });
     }
 
     /* ============ INIT ============ */
-    setLanguage("en", false);
-    addMsg(SCRIPT.en.greeting, "bot", "en", false);
-    greeted.en = true;
-    if (!Recog) micHint.textContent = SCRIPT.en.statusNoMic;
+    applyLang();
+    showView("idle");
 })();
 </script>
 

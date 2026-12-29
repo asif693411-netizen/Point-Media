@@ -104,56 +104,68 @@
 }
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Orbitron:wght@400;900&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
-:root { --neon: #00f2fe; --bg: #000; --accent: #7000ff; --pink: #f100ff; --whatsapp: #25D366; }
-* { margin:0; padding:0; box-sizing:border-box; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
-body { background: var(--bg); color: #fff; font-family: 'Space Grotesk', sans-serif; overflow: hidden; height: 100vh; width: 100vw; }
-.ambience-layer { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 15% 20%, rgba(0, 242, 254, 0.1) 0%, transparent 45%), radial-gradient(circle at 85% 80%, rgba(112, 0, 255, 0.15) 0%, transparent 45%); z-index: 0; pointer-events: none; }
-.header-nav { position: fixed; top: 0; width: 100%; z-index: 5000; background: rgba(0,0,0,0.85); border-bottom: 1px solid rgba(255,255,255,0.05); height: 70px; display: flex; align-items: center; backdrop-filter: blur(20px); }
-.nav-container { max-width:1400px; margin:0 auto; width:100%; display:flex; align-items:center; justify-content:space-between; padding:0 25px; }
-.logo-nav { font-family:'Orbitron'; font-size:0.9rem; font-weight:900; color:var(--neon); letter-spacing:3px; text-decoration:none; }
-.nav-menu { display: flex; gap: 20px; list-style: none; }
-.nav-menu a { text-decoration: none; color: #fff; font-family: 'Orbitron'; font-size: 10px; letter-spacing: 2px; transition: 0.4s; opacity: 0.6; }
-.nav-menu a:hover { opacity: 1; color: var(--neon); }
-.mobile-overlay { position: fixed; top: 75px; right: -100%; width: auto; min-width: 150px; height: auto; padding: 12px 18px; background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); border: 1px solid rgba(0, 242, 254, 0.3); border-radius: 12px; z-index: 6000; display: flex; flex-direction: column; align-items: flex-start; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1); }
-.mobile-overlay.active { right: 15px; }   
-.mobile-overlay ul { list-style: none; width: 100%; }
-.mobile-overlay li { margin: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 5px; }
-.mobile-overlay a { font-family: 'Orbitron'; font-size: 0.75rem; color: #fff; text-decoration: none; letter-spacing: 2px; transition: 0.3s; display: block; }
-.mobile-overlay a:hover { color: var(--neon); padding-left: 3px; }
-.menu-toggle { display: none; font-size: 20px; color: var(--neon); cursor: pointer; }
-.ui-layer { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; z-index: 10; padding: 20px; }
-.logo-portal { position: relative; width: 110px; height: 110px; margin-bottom: 25px; display: flex; align-items: center; justify-content: center; }
-.portal-ring { position: absolute; width: 100%; height: 100%; border: 2px solid transparent; border-top-color: var(--neon); border-bottom-color: var(--pink); border-radius: 50%; animation: rotatePortal 4s linear infinite; }
-@keyframes rotatePortal { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-.logo-portal img { width: 70%; height: 70%; object-fit: contain; border-radius: 50%; filter: drop-shadow(0 0 15px var(--neon)); z-index: 2; }
-#digital-clock { font-family: 'Orbitron'; font-size: 0.8rem; color: var(--neon); margin-bottom: 15px; opacity: 0.7; letter-spacing: 3px; }
-.title-container { display: flex; flex-wrap: nowrap; gap: clamp(4px, 1.2vw, 8px); margin-bottom: 10px; justify-content: center; width: 100%; }
-.letter { font-family: 'Syncopate', sans-serif; font-size: clamp(1.1rem, 5.5vw, 3.8rem); letter-spacing: -1px; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1); opacity: 0; display: inline-block; }
-.letter.active { color: #fff; -webkit-text-stroke: 0px; text-shadow: 0 0 15px var(--neon), 0 0 30px var(--accent); opacity: 1; }
-.robot-arm { position: fixed; top: 0; width: 2px; height: 100vh; background: linear-gradient(to bottom, transparent, var(--neon), var(--pink), transparent); box-shadow: 0 0 25px var(--neon); pointer-events: none; opacity: 0; z-index: 100; }
-.sub-header { font-family: 'Orbitron'; font-size: 0.65rem; background: linear-gradient(90deg, var(--neon), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 8px; font-weight: 900; margin-top: 15px; opacity: 0; }
-.info-box { margin-top: 35px; text-align: center; max-width: 500px; opacity: 0; padding: 0 15px; }
-.desc { color: #888; font-size: 0.9rem; line-height: 1.8; margin-bottom: 30px; }
-.wa-cta { display: inline-flex; align-items: center; gap: 10px; padding: 14px 35px; background: linear-gradient(45deg, var(--accent), var(--neon)); color: #fff; text-decoration: none; border-radius: 50px; font-family: 'Orbitron'; font-size: 9px; font-weight: 900; transition: 0.5s; }
-footer { text-align:center; font-size:0.65rem; color:#888; padding:15px 0; margin-top:25px; border-top:1px solid rgba(255,255,255,0.1); }
-@media (max-width: 968px) { .nav-menu { display: none; } .menu-toggle { display: block; } }
-
-/* PM-LEAD-2026-12-24 */
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:7000;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 4px 22px rgba(37,211,102,.55);transition:.3s}
+:root{--navy:#0a2540;--navy2:#103a63;--sky:#1b7fd4;--bg:#f4f7fb;--card:#fff;--ink:#1d2b3a;--mut:#5a6b7d;--line:#dbe4ee}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Lato',sans-serif;font-weight:300;line-height:1.7}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1150px;margin:0 auto;padding:0 28px}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5000;box-shadow:0 4px 18px rgba(10,37,64,.25)}
+.head{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-family:'Merriweather',serif;font-weight:900;font-size:1.25rem;color:#fff}
+.logo span{color:#7db9ec}
+.nav-menu{display:flex;gap:18px;list-style:none}
+.nav-menu a{color:#cfe1f2;font-size:.78rem;font-weight:400;letter-spacing:.04em}
+.nav-menu a:hover{color:#fff}
+.menu-toggle{display:none;font-size:20px;color:#fff;cursor:pointer;background:none;border:none}
+.mobile-overlay{display:none;background:var(--navy2);padding:10px 28px 18px}
+.mobile-overlay.active{display:block}
+.mobile-overlay ul{list-style:none}
+.mobile-overlay li{border-bottom:1px solid rgba(255,255,255,.08);padding:9px 0}
+.mobile-overlay a{color:#eaf2fa;font-size:.85rem;letter-spacing:.06em}
+@media(max-width:1020px){.nav-menu{display:none}.menu-toggle{display:block}}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 70%);color:#fff;padding:78px 0 72px;text-align:center}
+.hero .logo-img{width:104px;height:104px;object-fit:contain;background:#fff;border-radius:50%;padding:10px;margin-bottom:24px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.kick{display:inline-block;background:rgba(125,185,236,.18);border:1px solid rgba(125,185,236,.5);color:#bcd9f5;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;padding:7px 16px;border-radius:4px;margin-bottom:24px}
+.hero h1{font-family:'Merriweather',serif;font-weight:900;font-size:clamp(2rem,5vw,3.4rem);line-height:1.2;max-width:840px;margin:0 auto 18px}
+.hero p{color:#cfe1f2;max-width:580px;font-size:1.1rem;margin:0 auto 34px}
+.btn{display:inline-block;background:var(--sky);color:#fff;font-weight:700;font-size:.88rem;padding:15px 32px;border-radius:6px;box-shadow:0 8px 20px rgba(10,37,64,.3);transition:.25s}
+.btn:hover{background:#0f6cba}
+.btn.white{background:#fff;color:var(--navy)}
+.btn.white:hover{background:#e8f1fa}
+.audit{padding:52px 0 4px}
+.audit-card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--sky);border-radius:10px;padding:32px 36px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;box-shadow:0 6px 24px rgba(10,37,64,.06)}
+.audit-card h2{font-family:'Merriweather',serif;font-size:1.35rem;font-weight:700;max-width:560px;line-height:1.4}
+.audit-card h2 span{color:var(--sky)}
+.founder{padding:44px 0 4px}
+.f-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:32px 36px;display:flex;gap:30px;align-items:center;flex-wrap:wrap;box-shadow:0 6px 24px rgba(10,37,64,.06)}
+.f-card img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid var(--sky)}
+.founder h2{font-family:'Merriweather',serif;font-size:1.55rem;font-weight:900}
+.founder p{color:var(--mut);margin:4px 0 10px}
+.founder a{color:var(--sky);font-weight:700}
+.main{padding:52px 0 8px}
+.lab{color:var(--sky);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;font-weight:700;margin-bottom:14px}
+.main h2{font-family:'Merriweather',serif;font-weight:900;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.25;max-width:720px;margin-bottom:26px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+.cols p{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px;color:#33475c}
+.faq{padding:46px 0 78px}
+.faq h2{font-family:'Merriweather',serif;font-weight:900;font-size:1.9rem;margin-bottom:26px}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 28px;margin-bottom:12px}
+.qa h3{font-weight:900;font-size:1rem;margin-bottom:5px;color:var(--navy)}
+.qa p{color:var(--mut)}
+.pdf-cta{text-align:center;margin:22px 0 26px}
+.socials-line{margin-top:26px;color:var(--mut)}
+.socials-line a{color:var(--sky);font-weight:700}
+footer{background:var(--navy);color:#cfe1f2;padding:44px 0 36px;text-align:center}
+footer a{color:#fff;font-weight:700}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:7000;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 22px rgba(37,211,102,.55);transition:.3s}
 .wa-float:hover{transform:scale(1.08)}
-.pm-card{background:rgba(255,255,255,.02);border:1px solid rgba(0,242,254,.15);border-radius:24px;padding:45px 25px;backdrop-filter:blur(15px);margin-top:40px;text-align:center}
-.pm-item{opacity:1!important;transform:none!important}
-.pm-mini-cta{display:inline-block;margin-top:14px;color:#00f2fe;text-decoration:none;font-family:'Syne';font-size:11px;font-weight:800;letter-spacing:1px}
-.pm-mini-cta:hover{text-decoration:underline}
-.pm-work{display:block;background:rgba(255,255,255,.03);padding:30px;border-radius:20px;border:1px solid rgba(255,255,255,.05);text-align:left;text-decoration:none;transition:.4s}
-.pm-work:hover{border-color:#00f2fe;background:rgba(0,242,254,.08)}
-.pm-work h3{font-family:'Syne';font-weight:700;font-size:1.25rem;color:#fff;margin-bottom:10px}
-.pm-work p{font-size:.95rem;color:#94a3b8;font-weight:300;line-height:1.7}
-.pm-work span{color:#00f2fe;font-family:'Syne';font-size:11px;font-weight:800;letter-spacing:1px}
+.fade{animation:up .9s ease both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 </style>
 
 <script type="application/ld+json">
@@ -199,24 +211,10 @@ footer { text-align:center; font-size:0.65rem; color:#888; padding:15px 0; margi
 <link rel="apple-touch-icon" href="https://point-media.link/logo.png">
 </head>
 <body>
-<div class="ambience-layer"></div>
-<div class="robot-arm" id="laser-arm"></div>
 
-<div class="mobile-overlay" id="mobileOverlay">
-    <ul>
-        <li><a href="https://point-media.link/">HOME</a></li>
-        <li><a href="https://point-media.link/about.html">ABOUT</a></li>
-        <li><a href="https://point-media.link/founder.html">FOUNDER</a></li>
-        <li><a href="https://point-media.link/services.html">SERVICES</a></li>
-        <li><a href="https://pointika.link/">POINTIKA</a></li>
-        <li><a href="https://point-media.link/press.html">PRESS</a></li>
-        <li><a href="https://point-media.link/audit.html">FREE AUDIT</a></li><li><a href="https://scanner.point-media.link/">SCANNER</a></li><li><a href="voice.html">VOICE AI</a></li><li><a href="kitab.html">BOOK</a></li><li><a href="https://point-media.link/contact.html">CONTACT</a></li>
-    </ul>
-</div>
-
-<nav class="header-nav">
-  <div class="nav-container">
-    <a href="https://point-media.link/" class="logo-nav">POINT MEDIA</a>
+<header>
+  <div class="wrap head">
+    <a href="https://point-media.link/" class="logo">POINT <span>MEDIA</span></a>
     <ul class="nav-menu">
         <li><a href="https://point-media.link/">HOME</a></li>
         <li><a href="https://point-media.link/about.html">ABOUT</a></li>
@@ -226,55 +224,72 @@ footer { text-align:center; font-size:0.65rem; color:#888; padding:15px 0; margi
         <li><a href="https://point-media.link/press.html">PRESS</a></li>
         <li><a href="https://point-media.link/audit.html">FREE AUDIT</a></li><li><a href="https://scanner.point-media.link/">SCANNER</a></li><li><a href="voice.html">VOICE AI</a></li><li><a href="kitab.html">BOOK</a></li><li><a href="https://point-media.link/contact.html">CONTACT</a></li>
     </ul>
-    <div class="menu-toggle" id="openMenu"><i class="fas fa-bars"></i></div>
+    <button class="menu-toggle" id="openMenu" aria-label="Menu"><i class="fas fa-bars"></i></button>
   </div>
-</nav>
+  <div class="mobile-overlay" id="mobileOverlay">
+    <ul>
+        <li><a href="https://point-media.link/">HOME</a></li>
+        <li><a href="https://point-media.link/about.html">ABOUT</a></li>
+        <li><a href="https://point-media.link/founder.html">FOUNDER</a></li>
+        <li><a href="https://point-media.link/services.html">SERVICES</a></li>
+        <li><a href="https://pointika.link/">POINTIKA</a></li>
+        <li><a href="https://point-media.link/press.html">PRESS</a></li>
+        <li><a href="https://point-media.link/audit.html">FREE AUDIT</a></li><li><a href="https://scanner.point-media.link/">SCANNER</a></li><li><a href="voice.html">VOICE AI</a></li><li><a href="kitab.html">BOOK</a></li><li><a href="https://point-media.link/contact.html">CONTACT</a></li>
+    </ul>
+  </div>
+</header>
 
-<div class="ui-layer">
-    <div class="logo-portal">
-        <div class="portal-ring"></div>
-        <img src="logo.png" alt="Point Media Logo">
+<section class="hero"><div class="wrap fade">
+    <img src="logo.png" alt="Point Media Logo" class="logo-img">
+    <div><span class="kick">Systems Integrated</span></div>
+    <h1>Leading Global Strategic Media &amp; Reputation Management.</h1>
+    <p>Redefining Digital Authority for the Modern Elite.</p>
+    <a href="https://wa.me/971527157894" class="btn white"><i class="fab fa-whatsapp"></i> START CONSULTATION</a>
+</div></section>
+
+<section class="audit"><div class="wrap">
+  <div class="audit-card">
+    <h2>Not getting customers from your website? We will check it for you — <span>free.</span></h2>
+    <a href="audit.html" class="btn"><i class="fas fa-search"></i> GET MY FREE WEBSITE AUDIT</a>
+  </div>
+</div></section>
+
+<section class="founder"><div class="wrap">
+  <div class="f-card">
+    <img src="https://syedasifali.link/profile.jpg" alt="Syed Asif Ali, Founder of Point Media" width="180" height="180">
+    <div>
+      <h2>Syed Asif Ali</h2>
+      <p>Founder, Point Media &amp; Pointika — Dubai, UAE</p>
+      <a href="founder.html">Meet the founder</a>
     </div>
-    <div id="digital-clock">00:00:00</div>
-    <h1 class="title-container" id="construction-zone" aria-label="Point Media">
-        <span class="letter">P</span><span class="letter">O</span><span class="letter">I</span><span class="letter">N</span><span class="letter">T</span>
-        <span style="width: 10px;"></span>
-        <span class="letter">M</span><span class="letter">E</span><span class="letter">D</span><span class="letter">I</span><span class="letter">A</span>
-    </h1>
-    <div class="sub-header" id="sub-tag">SYSTEMS INTEGRATED</div>
-    <div class="info-box" id="content-box">
-        <p class="desc">Leading Global Strategic Media & Reputation Management. Redefining Digital Authority for the Modern Elite.</p>
-        <a href="https://wa.me/971527157894" class="wa-cta"><i class="fab fa-whatsapp"></i> START CONSULTATION</a>
-        <p style="margin-top:24px; color:#aaa; font-size:0.88rem; line-height:1.7;">Not getting customers from your website? We will check it for you — free.</p>
-        <a href="audit.html" class="wa-cta" style="margin-top:14px; background:transparent; border:1px solid var(--neon); color:var(--neon);"><i class="fas fa-search"></i> GET MY FREE WEBSITE AUDIT</a>
-    </div>
-</div>
+  </div>
+</div></section>
 
-<section style="max-width:900px;margin:40px auto 0;padding:0 20px;line-height:1.7;text-align:center">
-<img src="https://syedasifali.link/profile.jpg" alt="Syed Asif Ali, Founder of Point Media" width="180" height="180" style="width:180px;height:180px;object-fit:cover;border-radius:50%;border:3px solid var(--neon,#f5b942)">
-<h2 style="margin:16px 0 6px">Syed Asif Ali</h2>
-<p style="margin:0;color:#aaa">Founder, Point Media &amp; Pointika — Dubai, UAE</p>
-<p><a href="founder.html" style="color:var(--neon,#f5b942);font-weight:700">Meet the founder</a></p>
-</section>
+<section class="main"><div class="wrap">
+  <div class="lab">What We Do</div>
+  <h2>Website Design, SEO and Digital Presence in Dubai</h2>
+  <div class="cols">
+    <p>Point Media helps small businesses in Dubai and across the UAE get found, trusted and contacted online. We design fast, secure websites, improve Google ranking with practical SEO, and strengthen your digital presence so customers can find your business on Google, on social media and now also through AI assistants like ChatGPT, Claude and Perplexity.</p>
+    <p>Every project starts with a free website audit. We check your website security, speed, SEO and AI readiness, explain the problems in simple language, and only then quote for the fix. The problem report is free; the solution is paid work, agreed in writing before we start.</p>
+  </div>
+</div></section>
 
-<section style="max-width:900px;margin:40px auto;padding:0 20px;line-height:1.7">
-<h2>Website Design, SEO and Digital Presence in Dubai</h2>
-<p>Point Media helps small businesses in Dubai and across the UAE get found, trusted and contacted online. We design fast, secure websites, improve Google ranking with practical SEO, and strengthen your digital presence so customers can find your business on Google, on social media and now also through AI assistants like ChatGPT, Claude and Perplexity.</p>
-<p>Every project starts with a free website audit. We check your website security, speed, SEO and AI readiness, explain the problems in simple language, and only then quote for the fix. The problem report is free; the solution is paid work, agreed in writing before we start.</p>
-<h2>Frequently Asked Questions</h2>
-<h3>What services does Point Media offer?</h3>
-<p>Website design and redesign, SEO and Google ranking, website security hardening, speed optimisation, AI readiness (so AI assistants can read and recommend your business), and digital presence management for small businesses.</p><p style="text-align:center;margin-top:20px;"><a href="point-media-services.pdf" class="wa-cta"><i class="fas fa-file-pdf"></i> Download Our Services Book (PDF)</a></p>
-<h3>How much does a website cost?</h3>
-<p>It depends on the size and features of the website. The audit is free: we first show you exactly what your website needs, then give a fixed quote before any work begins. No hidden charges.</p>
-<h3>Where is Point Media based?</h3>
-<p>Point Media is based in Dubai, UAE, and works with clients across the Emirates and online worldwide.</p>
-<h3>How do I contact Point Media?</h3>
-<p>Message us on WhatsApp at +971 52 715 7894, or use the contact page. We reply personally, not through a call centre.</p>
-<p>Follow Point Media: <a href="https://www.linkedin.com/in/pointmedia">LinkedIn</a> · <a href="https://www.instagram.com/syedasifaliofficial">Instagram</a> · <a href="https://www.youtube.com/@AsifAli-Digital">YouTube</a> · <a href="https://x.com/Boxer_01101">X</a></p>
-</section>
-<footer>© 2026 Point Media. All rights reserved.<br>WhatsApp: <a href="https://wa.me/971527157894" style="color:inherit">+971 52 715 7894</a></footer>
+<section class="faq"><div class="wrap">
+  <h2>Frequently Asked Questions</h2>
+  <div class="qa"><h3>What services does Point Media offer?</h3>
+  <p>Website design and redesign, SEO and Google ranking, website security hardening, speed optimisation, AI readiness (so AI assistants can read and recommend your business), and digital presence management for small businesses.</p></div>
+  <p class="pdf-cta"><a href="point-media-services.pdf" class="btn"><i class="fas fa-file-pdf"></i> Download Our Services Book (PDF)</a></p>
+  <div class="qa"><h3>How much does a website cost?</h3>
+  <p>It depends on the size and features of the website. The audit is free: we first show you exactly what your website needs, then give a fixed quote before any work begins. No hidden charges.</p></div>
+  <div class="qa"><h3>Where is Point Media based?</h3>
+  <p>Point Media is based in Dubai, UAE, and works with clients across the Emirates and online worldwide.</p></div>
+  <div class="qa"><h3>How do I contact Point Media?</h3>
+  <p>Message us on WhatsApp at +971 52 715 7894, or use the contact page. We reply personally, not through a call centre.</p></div>
+  <p class="socials-line">Follow Point Media: <a href="https://www.linkedin.com/in/pointmedia">LinkedIn</a> · <a href="https://www.instagram.com/syedasifaliofficial">Instagram</a> · <a href="https://www.youtube.com/@AsifAli-Digital">YouTube</a> · <a href="https://x.com/Boxer_01101">X</a></p>
+</div></section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<footer><div class="wrap">© 2026 Point Media. All rights reserved.<br>WhatsApp: <a href="https://wa.me/971527157894">+971 52 715 7894</a></div></footer>
+
 <script>
 const openBtn = document.getElementById('openMenu');
 const overlay = document.getElementById('mobileOverlay');
@@ -283,27 +298,12 @@ openBtn.onclick = (e) => {
     overlay.classList.toggle('active');
     openBtn.innerHTML = overlay.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
 };
-document.addEventListener('click', () => {
-    overlay.classList.remove('active');
-    openBtn.innerHTML = '<i class="fas fa-bars"></i>';
+document.addEventListener('click', (e) => {
+    if (!overlay.contains(e.target)) {
+        overlay.classList.remove('active');
+        openBtn.innerHTML = '<i class="fas fa-bars"></i>';
+    }
 });
-function updateClock() { document.getElementById('digital-clock').textContent = new Date().toLocaleTimeString(); }
-setInterval(updateClock, 1000); updateClock();
-window.onload = () => {
-    const letters = document.querySelectorAll('.letter');
-    const laser = document.getElementById('laser-arm');
-    const tl = gsap.timeline();
-    tl.to(laser, { opacity: 1, duration: 0.1 });
-    letters.forEach((char) => {
-        const rect = char.getBoundingClientRect();
-        tl.to(laser, { left: rect.left + (rect.width / 2), duration: 0.14, ease: "none" })
-          .set(char, { className: "letter active" })
-          .to(char, { y: -5, duration: 0.08, yoyo: true, repeat: 1 });
-    });
-    tl.to(laser, { opacity: 0, duration: 0.4 });
-    tl.to("#sub-tag", { opacity: 1, duration: 1.2 }, "-=0.2");
-    tl.to("#content-box", { opacity: 1, y: -5, duration: 1.2 }, "-=0.8");
-};
 </script>
 
 <a class="wa-float" href="https://wa.me/971527157894?text=Hello%20Point%20Media%2C%20I%20want%20a%20free%20website%20audit." target="_blank" rel="noopener" aria-label="Chat with Point Media on WhatsApp: +971 52 715 7894" title="WhatsApp: +971 52 715 7894"><i class="fab fa-whatsapp"></i></a>

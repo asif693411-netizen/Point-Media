@@ -18,261 +18,172 @@
 <meta name="twitter:description" content="Official media features of Syed Asif Ali and Point Media in Manila Times, DNA India, and global press outlets.">
 <meta name="twitter:image" content="https://point-media.link/logo.png">
 <meta name="twitter:url" content="https://point-media.link/press.html">
-<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Orbitron:wght@400;900&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-<style>
-:root { --neon: #00f2fe; --bg: #000; --accent: #7000ff; --pink: #f100ff; --gold: #ffd700; }
-* { margin:0; padding:0; box-sizing:border-box; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
-body { background: var(--bg); color: #fff; font-family: 'Space Grotesk', sans-serif; overflow-x: hidden; width: 100%; }
 
-#particles-js { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; background: #000; }
-
-.header-nav {
-    position: fixed; top: 0; width: 100%; z-index: 5000;
-    background: rgba(0,0,0,0.85); border-bottom: 1px solid rgba(255,255,255,0.05);
-    height: 70px; display: flex; align-items: center; backdrop-filter: blur(20px);
-}
-.nav-container { max-width:1400px; margin:0 auto; width:100%; display:flex; align-items:center; justify-content:space-between; padding:0 25px; }
-.logo-nav { font-family:'Orbitron'; font-size:0.9rem; font-weight:900; color:var(--neon); letter-spacing:3px; text-decoration:none; }
-
-.nav-menu { display: flex; gap: 20px; list-style: none; }
-.nav-menu a { text-decoration: none; color: #fff; font-family: 'Orbitron'; font-size: 10px; letter-spacing: 2px; transition: 0.4s; opacity: 0.6; }
-.nav-menu a.active { opacity: 1; color: var(--neon); }
-
-.mobile-overlay {
-    position: fixed; top: 75px; right: -100%;
-    width: auto; min-width: 150px;
-    height: auto; padding: 12px 18px;
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
-    border: 1px solid rgba(0, 242, 254, 0.3); border-radius: 12px;
-    z-index: 6000; display: flex; flex-direction: column; align-items: flex-start;
-    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
-}
-.mobile-overlay.active { right: 15px; }
-.mobile-overlay ul { list-style: none; width: 100%; }
-.mobile-overlay li { margin: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 5px; }
-.mobile-overlay a { font-family: 'Orbitron'; font-size: 0.75rem; color: #fff; text-decoration: none; letter-spacing: 2px; transition: 0.3s; display: block; }
-.menu-toggle { display: none; font-size: 20px; color: var(--neon); cursor: pointer; }
-
-.press-section { position: relative; z-index: 10; padding: 120px 15px 60px; max-width: 900px; margin: 0 auto; text-align: center; }
-header h1 { font-family: 'Syncopate', sans-serif; font-size: clamp(1.8rem, 5vw, 3rem); margin-bottom: 10px; color: #fff; text-shadow: 0 0 20px var(--neon); }
-header p { color: #94a3b8; font-size: 1.1rem; margin-bottom: 40px; font-weight: 300; }
-
-.card { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(0, 242, 254, 0.15); border-radius: 24px; padding: 40px; backdrop-filter: blur(10px); text-align: left; }
-h2 { font-family: 'Orbitron'; font-size: 1.5rem; color: var(--neon); margin-bottom: 35px; letter-spacing: 1px; text-align: center; }
-
-.press-item {
-    display: block; margin-bottom: 25px; padding: 25px;
-    background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);
-    border-radius: 18px; text-decoration: none; transition: 0.4s;
-}
-.press-item.latest { border-left: 4px solid var(--gold); background: rgba(255, 215, 0, 0.03); }
-.press-item:hover {
-    border-color: var(--neon); background: rgba(0, 242, 254, 0.05);
-    transform: translateX(8px);
-}
-
-.press-item strong {
-    color: #fff; font-family: 'Orbitron'; font-size: 1.1rem;
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-}
-.press-item p { color: #94a3b8; font-size: 1rem; margin-top: 10px; line-height: 1.7; font-weight: 300; }
-
-.featured-tag {
-    background: var(--neon); color: #000; padding: 3px 10px;
-    font-size: 10px; font-weight: 900; border-radius: 50px;
-    font-family: 'Orbitron'; text-transform: uppercase;
-}
-.featured-tag.gold { background: var(--gold); }
-
-.press-link-ui {
-    display: inline-flex; align-items: center; gap: 8px; margin-top: 15px;
-    color: var(--neon); font-size: 12px; font-family: 'Orbitron';
-    letter-spacing: 2px; font-weight: bold; text-transform: uppercase;
-}
-
-footer { position: relative; z-index: 10; text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-size: 0.7rem; color: #555; letter-spacing: 3px; border-top: 1px solid rgba(255,255,255,0.05); }
-
-@media (max-width: 968px) { .nav-menu { display: none; } .menu-toggle { display: block; } }
-
-/* PM-LEAD-2026-12-24 */
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:7000;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 4px 22px rgba(37,211,102,.55);transition:.3s}
-.wa-float:hover{transform:scale(1.08)}
-.pm-card{background:rgba(255,255,255,.02);border:1px solid rgba(0,242,254,.15);border-radius:24px;padding:45px 25px;backdrop-filter:blur(15px);margin-top:40px;text-align:center}
-.pm-item{opacity:1!important;transform:none!important}
-.pm-mini-cta{display:inline-block;margin-top:14px;color:#00f2fe;text-decoration:none;font-family:'Syne';font-size:11px;font-weight:800;letter-spacing:1px}
-.pm-mini-cta:hover{text-decoration:underline}
-.pm-work{display:block;background:rgba(255,255,255,.03);padding:30px;border-radius:20px;border:1px solid rgba(255,255,255,.05);text-align:left;text-decoration:none;transition:.4s}
-.pm-work:hover{border-color:#00f2fe;background:rgba(0,242,254,.08)}
-.pm-work h3{font-family:'Syne';font-weight:700;font-size:1.25rem;color:#fff;margin-bottom:10px}
-.pm-work p{font-size:.95rem;color:#94a3b8;font-weight:300;line-height:1.7}
-.pm-work span{color:#00f2fe;font-family:'Syne';font-size:11px;font-weight:800;letter-spacing:1px}
-</style>
 <link rel="icon" type="image/png" sizes="1024x1024" href="https://point-media.link/logo.png">
 <link rel="shortcut icon" type="image/png" href="https://point-media.link/logo.png">
 <link rel="apple-touch-icon" href="https://point-media.link/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a2540;--navy2:#103a63;--sky:#1b7fd4;--bg:#f4f7fb;--card:#fff;--ink:#1d2b3a;--mut:#5a6b7d;--line:#dbe4ee}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Lato',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1150px;margin:0 auto;padding:0 28px}
+header.site{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5000;box-shadow:0 4px 18px rgba(10,37,64,.25)}
+.head{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-family:'Merriweather',serif;font-weight:900;font-size:1.25rem;color:#fff}
+.logo span{color:#7db9ec}
+.nav-menu{display:flex;gap:18px;list-style:none}
+.nav-menu a{color:#cfe1f2;font-size:.78rem;letter-spacing:.04em}
+.nav-menu a:hover{color:#fff}
+.nav-menu a.active{color:#fff;font-weight:700;border-bottom:2px solid var(--sky);padding-bottom:3px}
+.menu-toggle{display:none;font-size:20px;color:#fff;cursor:pointer;background:none;border:none}
+.mobile-overlay{display:none;background:var(--navy2);padding:10px 28px 18px}
+.mobile-overlay.active{display:block}
+.mobile-overlay ul{list-style:none}
+.mobile-overlay li{border-bottom:1px solid rgba(255,255,255,.08);padding:9px 0}
+.mobile-overlay a{color:#eaf2fa;font-size:.85rem;letter-spacing:.06em}
+@media(max-width:1020px){.nav-menu{display:none}.menu-toggle{display:block}}
+.page-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 70%);color:#fff;padding:72px 0 64px;text-align:center}
+.page-hero h1{font-family:'Merriweather',serif;font-weight:900;font-size:clamp(2rem,5vw,3.3rem);line-height:1.2;max-width:860px;margin:0 auto 16px}
+.page-hero p{color:#cfe1f2;max-width:620px;font-size:1.08rem;margin:0 auto}
+.kick{display:inline-block;background:rgba(125,185,236,.18);border:1px solid rgba(125,185,236,.5);color:#bcd9f5;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;padding:7px 16px;border-radius:4px;margin-bottom:22px}
+.section{padding:60px 0 10px}
+.section h2{font-family:'Merriweather',serif;font-weight:900;font-size:clamp(1.6rem,3.6vw,2.3rem);color:var(--navy);line-height:1.25;margin-bottom:18px}
+.section .intro{color:#33475c;max-width:820px;font-size:1.03rem;margin-bottom:26px}
+.section .intro a{color:var(--sky);font-weight:700}
+.lab{color:var(--sky);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;font-weight:700;margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px;box-shadow:0 6px 24px rgba(10,37,64,.05)}
+.card h3{font-family:'Merriweather',serif;font-weight:700;font-size:1.15rem;color:var(--navy);margin-bottom:8px}
+.card p{color:var(--mut)}
+.card .tag{display:inline-block;font-size:.68rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);margin-bottom:12px}
+.card a.more{display:inline-block;margin-top:14px;color:var(--sky);font-weight:900;font-size:.8rem;letter-spacing:.08em}
+.card a.more:hover{text-decoration:underline}
+.btn{display:inline-block;background:var(--sky);color:#fff;font-weight:700;font-size:.88rem;padding:15px 32px;border-radius:6px;box-shadow:0 8px 20px rgba(10,37,64,.25);transition:.25s;border:none;cursor:pointer;font-family:'Lato',sans-serif}
+.btn:hover{background:#0f6cba}
+.btn.white{background:#fff;color:var(--navy)}
+.btn.white:hover{background:#e8f1fa}
+.btn.navy{background:var(--navy)}
+.btn.navy:hover{background:var(--navy2)}
+.cta-band{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 70%);color:#fff;border-radius:12px;padding:44px 36px;text-align:center;margin:56px 0 70px}
+.cta-band h2{font-family:'Merriweather',serif;font-weight:900;font-size:clamp(1.5rem,3.6vw,2.2rem);margin-bottom:12px;color:#fff}
+.cta-band p{color:#cfe1f2;margin-bottom:26px}
+.cta-band .btn{margin:4px 6px}
+footer.site{background:var(--navy);color:#cfe1f2;text-align:center;padding:34px 20px;font-size:.78rem;letter-spacing:.16em;margin-top:70px}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:7000;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 22px rgba(37,211,102,.55);transition:.3s}
+.wa-float:hover{transform:scale(1.08)}
+.fade{animation:up .9s ease both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* press */
+.press-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:960px){.press-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.press-grid{grid-template-columns:1fr}}
+.press-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px;box-shadow:0 6px 24px rgba(10,37,64,.05);transition:.25s}
+.press-card:hover{transform:translateY(-3px);border-color:var(--sky)}
+.press-card .outlet{font-family:'Merriweather',serif;font-weight:900;font-size:1.12rem;color:var(--navy)}
+.press-card .ptag{font-size:.68rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);margin:6px 0 10px}
+.press-card p{color:var(--mut);font-size:.95rem}
+.press-card .rlink{display:inline-block;margin-top:14px;color:var(--sky);font-weight:900;font-size:.8rem}
+/* socials */
+.socials-wrap{max-width:640px;margin:0 auto;padding:56px 20px 10px;text-align:center}
+.socials-wrap img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid var(--sky);margin-bottom:18px}
+.socials-wrap h1{font-family:'Merriweather',serif;font-weight:900;font-size:2.1rem;color:var(--navy)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 30px}
+.chips span{background:#eef5fc;border:1px solid var(--line);color:var(--navy);font-size:.78rem;font-weight:700;padding:6px 14px;border-radius:999px}
+.link-list{display:flex;flex-direction:column;gap:12px;text-align:left}
+.link-list a{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:17px 22px;font-weight:700;color:var(--navy);box-shadow:0 4px 16px rgba(10,37,64,.04);transition:.25s}
+.link-list a:hover{border-color:var(--sky);transform:translateY(-2px)}
+.link-list a i{color:var(--sky);font-size:1.1rem}
+.link-list a .arr{color:var(--mut);font-weight:300}
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.contact-grid .card h2{font-family:'Merriweather',serif;font-weight:900;font-size:1.25rem;color:var(--navy);margin-bottom:10px;letter-spacing:.02em}
+.big-num{font-family:'Merriweather',serif;font-weight:900;font-size:1.5rem;color:var(--navy);margin:6px 0 14px}
+.eco{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+@media(max-width:640px){.eco{grid-template-columns:repeat(2,1fr)}}
+.eco a{border:1px solid var(--line);border-radius:8px;padding:13px 8px;text-align:center;font-size:.74rem;font-weight:900;letter-spacing:.12em;color:var(--navy);background:#f8fbfe;transition:.25s}
+.eco a:hover{border-color:var(--sky);color:var(--sky)}
+.eco a i{display:block;font-size:1.25rem;margin-bottom:6px;color:var(--sky)}
+/* audit */
+.check-list{list-style:none;margin:6px 0 4px}
+.check-list li{padding:11px 0;border-bottom:1px solid var(--line);color:#33475c}
+.check-list li:last-child{border-bottom:none}
+.check-list li i{color:var(--sky);margin-right:10px}
+.check-list li b{color:var(--navy)}
+form.audit-form label{display:block;font-weight:700;font-size:.88rem;color:var(--navy);margin:16px 0 6px}
+form.audit-form input,form.audit-form textarea{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:8px;font-family:'Lato',sans-serif;font-size:.95rem;background:#f8fbfe;color:var(--ink)}
+form.audit-form textarea{min-height:96px;resize:vertical}
+form.audit-form .btn-audit{width:100%;margin-top:20px;background:#25D366;color:#fff;font-weight:900;font-size:.95rem;padding:15px;border:none;border-radius:8px;cursor:pointer;transition:.25s}
+form.audit-form .btn-audit:hover{background:#1eb856}
+form.audit-form .btn-mail{width:100%;margin-top:10px;background:var(--navy);color:#fff;font-weight:700;font-size:.9rem;padding:13px;border:none;border-radius:8px;cursor:pointer;transition:.25s}
+form.audit-form .btn-mail:hover{background:var(--navy2)}
+form.audit-form .fine-print{margin-top:16px;font-size:.85rem;color:var(--mut);text-align:center}
+form.audit-form .fine-print a{color:var(--sky);font-weight:700}
+
+</style>
 </head>
 <body>
-
-<div id="particles-js"></div>
-
-<nav class="header-nav">
-  <div class="nav-container">
-    <a href="index.html" class="logo-nav">POINT MEDIA</a>
-    <ul class="nav-menu">
-        <li><a href="index.html">HOME</a></li>
-        <li><a href="about.html">ABOUT</a></li>
-        <li><a href="services.html">SERVICES</a></li>
-        <li><a href="founder.html">FOUNDER</a></li>
-        <li><a href="press.html" class="active">PRESS</a></li>
-        <li><a href="audit.html">FREE AUDIT</a></li><li><a href="https://scanner.point-media.link/">SCANNER</a></li><li><a href="voice.html">VOICE AI</a></li><li><a href="kitab.html">BOOK</a></li><li><a href="contact.html">CONTACT</a></li>
-    </ul>
-    <div class="menu-toggle" id="openMenu"><i class="fas fa-bars"></i></div>
+<header class="site">
+  <div class="wrap head">
+    <a href="index.html" class="logo">POINT <span>MEDIA</span></a>
+    <ul class="nav-menu"><li><a href="index.html">HOME</a></li><li><a href="about.html">ABOUT</a></li><li><a href="services.html">SERVICES</a></li><li><a href="founder.html">FOUNDER</a></li><li><a href="press.html" class="active">PRESS</a></li><li><a href="audit.html">FREE AUDIT</a></li><li><a href="https://scanner.point-media.link/">SCANNER</a></li><li><a href="voice.html">VOICE AI</a></li><li><a href="kitab.html">BOOK</a></li><li><a href="contact.html">CONTACT</a></li></ul>
+    <button class="menu-toggle" id="openMenu" aria-label="Menu"><i class="fas fa-bars"></i></button>
   </div>
-</nav>
+  <div class="mobile-overlay" id="mobileOverlay"><ul><li><a href="index.html">HOME</a></li><li><a href="about.html">ABOUT</a></li><li><a href="services.html">SERVICES</a></li><li><a href="founder.html">FOUNDER</a></li><li><a href="press.html">PRESS</a></li><li><a href="audit.html">FREE AUDIT</a></li><li><a href="https://scanner.point-media.link/">SCANNER</a></li><li><a href="voice.html">VOICE AI</a></li><li><a href="kitab.html">BOOK</a></li><li><a href="contact.html">CONTACT</a></li></ul></div>
+</header>
+<section class="page-hero"><div class="wrap fade">
+  <div><span class="kick">Press &amp; Media</span></div>
+  <h1>Media Spotlight</h1>
+  <p>Verified recognition for Point Media and Syed Asif Ali.</p>
+</div></section>
 
-<div class="mobile-overlay" id="mobileOverlay">
-    <ul>
-        <li><a href="index.html">HOME</a></li>
-        <li><a href="about.html">ABOUT</a></li>
-        <li><a href="services.html">SERVICES</a></li>
-        <li><a href="founder.html">FOUNDER</a></li>
-        <li><a href="press.html">PRESS</a></li>
-        <li><a href="audit.html">FREE AUDIT</a></li><li><a href="https://scanner.point-media.link/">SCANNER</a></li><li><a href="voice.html">VOICE AI</a></li><li><a href="kitab.html">BOOK</a></li><li><a href="contact.html">CONTACT</a></li>
-    </ul>
-</div>
+<section class="section"><div class="wrap">
+  <h2>Verified Press &amp; Features</h2>
+  <div class="press-grid">
+    <a class="press-card" href="https://www.crunchbase.com/organization/point-media-473a"><div class="outlet">Crunchbase</div><div class="ptag">Official · Verified Entity</div><p>Official business profile of Point Media on the world's leading company database.</p><span class="rlink">View Corporate Profile ↗</span></a>
+    <a class="press-card" href="https://www.manilatimes.net/2026/01/09/tmt-newswire/plentisoft/syed-asif-ali-scales-digital-media-operations-in-the-united-arab-emirates-through-point-media-and-pointika/2255897"><div class="outlet">The Manila Times</div><div class="ptag">Top Feature</div><p>Syed Asif Ali scales digital media operations in the UAE through Point Media and Pointika.</p><span class="rlink">Read Featured Story ↗</span></a>
+    <a class="press-card" href="https://www.dnainindia.com/insights/report-syed-asif-ali-crafting-verified-digital-identities-in-the-ai-era-3197154"><div class="outlet">DNA India</div><div class="ptag">Authority</div><p>Crafting verified digital identities in the AI era: An insight into Syed Asif Ali's strategy.</p><span class="rlink">Read Full Report ↗</span></a>
+    <a class="press-card" href="https://techbullion.com/the-architect-of-digital-trust-an-in-depth-conversation-with-syed-asif-ali-on-the-future-of-global-media/"><div class="outlet">TechBullion</div><div class="ptag">Architect</div><p>The Architect of Digital Trust: An in-depth conversation on the future of global media.</p><span class="rlink">Read Interview ↗</span></a>
+    <a class="press-card" href="https://www.outlookindia.com/hub4business/how-syed-asif-ali-is-redefining-digital-authority-and-identity-engineering-in-the-uae"><div class="outlet">Outlook India</div><div class="ptag">Strategy</div><p>How Syed Asif Ali is redefining digital authority and identity engineering in the UAE.</p><span class="rlink">View Story ↗</span></a>
+    <a class="press-card" href="https://www.bignewsnetwork.com/news/278783898/syed-asif-ali-entrepreneur-digital-creator-and-strategic-storyteller"><div class="outlet">Big News Network</div><div class="ptag">Profile</div><p>Syed Asif Ali: Entrepreneur, digital creator, and strategic storyteller profile.</p><span class="rlink">Read Profile ↗</span></a>
+    <a class="press-card" href="https://www.bbntimes.com/society/why-digital-trust-has-become-a-social-issue-a-conversation-with-syed-asif-ali"><div class="outlet">BBN Times</div><div class="ptag">Leadership</div><p>Why digital trust has become a social issue: A conversation with Syed Asif Ali.</p><span class="rlink">Read Conversation ↗</span></a>
+    <a class="press-card" href="https://ipsnews.net/business/2026/01/06/syed-asif-ali-redefining-brand-storytelling-in-digital-transformation/"><div class="outlet">IPS News</div><div class="ptag">Transformation</div><p>Redefining brand storytelling in the age of digital transformation.</p><span class="rlink">View Feature ↗</span></a>
+    <a class="press-card" href="https://techbullion.com/the-digital-renaissance-of-syed-asif-ali-bridging-creative-artistry-and-strategic-media-authority/"><div class="outlet">TechBullion</div><div class="ptag">Renaissance</div><p>Bridging creative artistry and strategic media authority: The digital renaissance.</p><span class="rlink">View Feature ↗</span></a>
+    <a class="press-card" href="https://techbullion.com/syed-asif-ali-from-techbullion-feature-to-global-digital-media-growth/"><div class="outlet">TechBullion</div><div class="ptag">Evolution</div><p>From featured innovator to global leader: The evolution of Point Media.</p><span class="rlink">Read Story ↗</span></a>
+    <a class="press-card" href="https://www.digitaljournal.com/pr/news/vehement-media/syed-asif-ali-digital-media-148099701.html"><div class="outlet">Digital Journal</div><div class="ptag">Global</div><p>How Point Media is transforming the digital media landscape through innovation.</p><span class="rlink">Read Full Story ↗</span></a>
+    <a class="press-card" href="https://www.streetinsider.com/dr/news.php?id=25815791"><div class="outlet">StreetInsider</div><div class="ptag">Market</div><p>Coverage of Point Media's latest expansion and strategic milestones in 2026.</p><span class="rlink">Read Release ↗</span></a>
+    <a class="press-card" href="https://news.marketersmedia.com/syed-asif-ali-scales-digital-media-operations-in-the-united-arab-emirates-through-point-media-and-pointika/89180473"><div class="outlet">Marketers Media</div><div class="ptag">UAE Expansion</div><p>Official report on scaling media operations across the United Arab Emirates.</p><span class="rlink">View PR ↗</span></a>
+    <a class="press-card" href="https://www.coinprwire.com/newsroom/syed-asif-ali-digital-media-entrepreneur-digital-creator-and-strategic-storyteller-on-building-credible-online-brands-18442"><div class="outlet">CoinPRWire</div><div class="ptag">FinTech</div><p>Strategic storyteller on building credible online brands via Point Media.</p><span class="rlink">Read Feature ↗</span></a>
+    <a class="press-card" href="https://entrepreneursbreak.com/syed-asif-ali-building-credible-digital-media-through-vision-strategy-and-ethical-storytelling.html"><div class="outlet">Entrepreneurs Break</div><p>Building credible digital media through vision, strategy, and ethics.</p><span class="rlink">Read Full Story ↗</span></a>
+    <a class="press-card" href="https://ipsnews.net/business/2026/01/01/syed-asif-ali-on-building-credible-digital-media-through-vision-strategy-and-ethical-storytelling/"><div class="outlet">IPS News</div><div class="ptag">Ethical</div><p>Reflecting on 2026: Ethical storytelling and digital media growth.</p><span class="rlink">Read Feature ↗</span></a>
+    <a class="press-card" href="https://techbullion.com/syed-asif-ali-founder-of-fastest-growing-digital-media-company-point-media/"><div class="outlet">TechBullion</div><div class="ptag">Founder</div><p>Syed Asif Ali: Founder of the fastest-growing digital media company.</p><span class="rlink">View Profile ↗</span></a>
+  </div>
+</div></section>
 
-<section class="press-section">
-    <header>
-        <h1>Media Spotlight</h1>
-        <p>Verified recognition for <strong>Point Media</strong> and <strong>Syed Asif Ali</strong>.</p>
-    </header>
-
-    <div class="card">
-    <h2>Verified Press & Features</h2>
-
-    <a href="https://www.crunchbase.com/organization/point-media-473a" target="_blank" class="press-item latest">
-        <strong>Crunchbase Official <span class="featured-tag gold">VERIFIED ENTITY</span></strong>
-        <p>Official business profile of Point Media on the world's leading company database.</p>
-        <span class="press-link-ui">View Corporate Profile ↗</span>
-    </a>
-
-    <a href="https://www.manilatimes.net/2026/01/09/tmt-newswire/plentisoft/syed-asif-ali-scales-digital-media-operations-in-the-united-arab-emirates-through-point-media-and-pointika/2255897" target="_blank" class="press-item">
-        <strong>The Manila Times <span class="featured-tag">Top Feature</span></strong>
-        <p>Syed Asif Ali scales digital media operations in the UAE through Point Media and Pointika.</p>
-        <span class="press-link-ui">Read Featured Story ↗</span>
-    </a>
-
-    <a href="https://www.dnainindia.com/insights/report-syed-asif-ali-crafting-verified-digital-identities-in-the-ai-era-3197154" target="_blank" class="press-item">
-        <strong>DNA India <span class="featured-tag">Authority</span></strong>
-        <p>Crafting verified digital identities in the AI era: An insight into Syed Asif Ali's strategy.</p>
-        <span class="press-link-ui">Read Full Report ↗</span>
-    </a>
-
-    <a href="https://techbullion.com/the-architect-of-digital-trust-an-in-depth-conversation-with-syed-asif-ali-on-the-future-of-global-media/" target="_blank" class="press-item">
-        <strong>TechBullion <span class="featured-tag">Architect</span></strong>
-        <p>The Architect of Digital Trust: An in-depth conversation on the future of global media.</p>
-        <span class="press-link-ui">Read Interview ↗</span>
-    </a>
-
-    <a href="https://www.outlookindia.com/hub4business/how-syed-asif-ali-is-redefining-digital-authority-and-identity-engineering-in-the-uae" target="_blank" class="press-item">
-        <strong>Outlook India <span class="featured-tag">Strategy</span></strong>
-        <p>How Syed Asif Ali is redefining digital authority and identity engineering in the UAE.</p>
-        <span class="press-link-ui">View Story ↗</span>
-    </a>
-
-    <a href="https://www.bignewsnetwork.com/news/278783898/syed-asif-ali-entrepreneur-digital-creator-and-strategic-storyteller" target="_blank" class="press-item">
-        <strong>Big News Network <span class="featured-tag">Profile</span></strong>
-        <p>Syed Asif Ali: Entrepreneur, digital creator, and strategic storyteller profile.</p>
-        <span class="press-link-ui">Read Profile ↗</span>
-    </a>
-
-    <a href="https://www.bbntimes.com/society/why-digital-trust-has-become-a-social-issue-a-conversation-with-syed-asif-ali" target="_blank" class="press-item">
-        <strong>BBN Times <span class="featured-tag">Leadership</span></strong>
-        <p>Why digital trust has become a social issue: A conversation with Syed Asif Ali.</p>
-        <span class="press-link-ui">Read Conversation ↗</span>
-    </a>
-
-    <a href="https://ipsnews.net/business/2026/01/06/syed-asif-ali-redefining-brand-storytelling-in-digital-transformation/" target="_blank" class="press-item">
-        <strong>IPS News <span class="featured-tag">Transformation</span></strong>
-        <p>Redefining brand storytelling in the age of digital transformation.</p>
-        <span class="press-link-ui">View Feature ↗</span>
-    </a>
-
-    <a href="https://techbullion.com/the-digital-renaissance-of-syed-asif-ali-bridging-creative-artistry-and-strategic-media-authority/" target="_blank" class="press-item">
-        <strong>TechBullion <span class="featured-tag">Renaissance</span></strong>
-        <p>Bridging creative artistry and strategic media authority: The digital renaissance.</p>
-        <span class="press-link-ui">View Feature ↗</span>
-    </a>
-
-    <a href="https://techbullion.com/syed-asif-ali-from-techbullion-feature-to-global-digital-media-growth/" target="_blank" class="press-item">
-        <strong>TechBullion <span class="featured-tag">Evolution</span></strong>
-        <p>From featured innovator to global leader: The evolution of Point Media.</p>
-        <span class="press-link-ui">Read Story ↗</span>
-    </a>
-
-    <a href="https://www.digitaljournal.com/pr/news/vehement-media/syed-asif-ali-digital-media-148099701.html" target="_blank" class="press-item">
-        <strong>Digital Journal <span class="featured-tag">Global</span></strong>
-        <p>How Point Media is transforming the digital media landscape through innovation.</p>
-        <span class="press-link-ui">Read Full Story ↗</span>
-    </a>
-
-    <a href="https://www.streetinsider.com/dr/news.php?id=25815791" target="_blank" class="press-item">
-        <strong>StreetInsider <span class="featured-tag">Market</span></strong>
-        <p>Coverage of Point Media's latest expansion and strategic milestones in 2026.</p>
-        <span class="press-link-ui">Read Release ↗</span>
-    </a>
-
-    <a href="https://news.marketersmedia.com/syed-asif-ali-scales-digital-media-operations-in-the-united-arab-emirates-through-point-media-and-pointika/89180473" target="_blank" class="press-item">
-        <strong>Marketers Media <span class="featured-tag">UAE Expansion</span></strong>
-        <p>Official report on scaling media operations across the United Arab Emirates.</p>
-        <span class="press-link-ui">View PR ↗</span>
-    </a>
-
-    <a href="https://www.coinprwire.com/newsroom/syed-asif-ali-digital-media-entrepreneur-digital-creator-and-strategic-storyteller-on-building-credible-online-brands-18442" target="_blank" class="press-item">
-        <strong>CoinPRWire <span class="featured-tag">FinTech</span></strong>
-        <p>Strategic storyteller on building credible online brands via Point Media.</p>
-        <span class="press-link-ui">Read Feature ↗</span>
-    </a>
-
-    <a href="https://entrepreneursbreak.com/syed-asif-ali-building-credible-digital-media-through-vision-strategy-and-ethical-storytelling.html" target="_blank" class="press-item">
-        <strong>Entrepreneurs Break</strong>
-        <p>Building credible digital media through vision, strategy, and ethics.</p>
-        <span class="press-link-ui">Read Full Story ↗</span>
-    </a>
-
-    <a href="https://ipsnews.net/business/2026/01/01/syed-asif-ali-on-building-credible-digital-media-through-vision-strategy-and-ethical-storytelling/" target="_blank" class="press-item">
-        <strong>IPS News <span class="featured-tag">Ethical</span></strong>
-        <p>Reflecting on 2026: Ethical storytelling and digital media growth.</p>
-        <span class="press-link-ui">Read Feature ↗</span>
-    </a>
-
-    <a href="https://techbullion.com/syed-asif-ali-founder-of-fastest-growing-digital-media-company-point-media/" target="_blank" class="press-item">
-        <strong>TechBullion <span class="featured-tag">Founder</span></strong>
-        <p>Syed Asif Ali: Founder of the fastest-growing digital media company.</p>
-        <span class="press-link-ui">View Profile ↗</span>
-    </a>
-
-    </div>
-</section>
-
-<footer>© 2026 Point Media · Strategic Digital Agency · Founded by Syed Asif Ali</footer>
-
-<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<footer class="site">© 2026 Point Media · Strategic Digital Agency · Founded by Syed Asif Ali</footer>
 <script>
-particlesJS('particles-js', {
-    "particles": { "number": { "value": 80 }, "color": { "value": "#00f2fe" }, "opacity": { "value": 0.2 }, "size": { "value": 2 }, "line_linked": { "enable": true, "distance": 150, "color": "#00f2fe", "opacity": 0.2 }, "move": { "speed": 1.5 } }
-});
-
 const openBtn = document.getElementById('openMenu');
 const overlay = document.getElementById('mobileOverlay');
-
-openBtn.onclick = (e) => { e.stopPropagation(); overlay.classList.toggle('active'); };
-document.addEventListener('click', (e) => { if(!overlay.contains(e.target) && !openBtn.contains(e.target)) overlay.classList.remove('active'); });
+openBtn.onclick = (e) => {
+    e.stopPropagation();
+    overlay.classList.toggle('active');
+    openBtn.innerHTML = overlay.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+};
+document.addEventListener('click', (e) => {
+    if (!overlay.contains(e.target)) {
+        overlay.classList.remove('active');
+        openBtn.innerHTML = '<i class="fas fa-bars"></i>';
+    }
+});
 </script>
+<a class="wa-float" href="https://wa.me/971527157894?text=Hello%20Point%20Media%2C%20I%20want%20a%20free%20website%20audit." target="_blank" rel="noopener" aria-label="Chat with Point Media on WhatsApp: +971 52 715 7894" title="WhatsApp: +971 52 715 7894"><i class="fab fa-whatsapp"></i></a>
 
-<a class="wa-float" href="https://wa.me/971527157894?text=Hello%20Point%20Media%2C%20I%20want%20a%20free%20website%20audit." target="_blank" rel="noopener" aria-label="Chat with Point Media on WhatsApp"><i class="fab fa-whatsapp"></i></a>
 </body>
 </html>

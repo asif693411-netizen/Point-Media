@@ -179,6 +179,11 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
 .ctl-btn.end { background: #e11d48; border-color: #e11d48; }
 .ctl-btn.end:hover { background: #be123c; border-color: #be123c; }
 .call-error-note { color: #fda4af; background: rgba(225,29,72,0.08); border: 1px solid rgba(225,29,72,0.35); border-radius: 14px; padding: 18px; line-height: 1.7; font-weight: 300; max-width: 560px; margin: 0 auto 18px; }
+.mic-help { max-width: 560px; margin: 0 auto 18px; background: rgba(0,242,254,0.05); border: 1px solid rgba(0,242,254,0.3); border-radius: 14px; padding: 18px; text-align: left; }
+.mic-help-title { color: var(--neon); font-weight: 700; margin-bottom: 12px; text-align: center; }
+.mic-step { display: flex; align-items: center; gap: 12px; padding: 8px 0; color: #e2e8f0; line-height: 1.6; font-weight: 300; }
+.mic-step-ic { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--neon); color: var(--neon); display: flex; align-items: center; justify-content: center; font-size: 17px; }
+[dir="rtl"] .mic-help { text-align: right; }
 .try-again { margin-top: 16px; background: transparent; color: var(--neon); border: 1px solid var(--neon); border-radius: 50px; padding: 12px 30px; font-family: 'Syne'; font-weight: 800; font-size: 0.8rem; cursor: pointer; transition: 0.3s; }
 .try-again:hover { box-shadow: 0 0 18px rgba(0,242,254,0.5); }
 .lang-pill:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -257,6 +262,12 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
       <!-- ERROR: sirf ek saaf note + WhatsApp — type wala koi rasta nahi -->
       <div id="callError" hidden>
         <div class="call-error-note" id="callErrorNote"></div>
+        <div class="mic-help" id="micHelp" hidden>
+          <div class="mic-help-title" id="micHelpTitle"></div>
+          <div class="mic-step"><span class="mic-step-ic"><i class="fas fa-lock"></i></span><span id="micStep1"></span></div>
+          <div class="mic-step"><span class="mic-step-ic"><i class="fas fa-microphone"></i></span><span id="micStep2"></span></div>
+          <div class="mic-step"><span class="mic-step-ic"><i class="fas fa-phone"></i></span><span id="micStep3"></span></div>
+        </div>
         <a class="wa-big" id="callErrorWa" href="https://wa.me/971527157894?text=Hello%20Point%20Media%2C%20I%20was%20trying%20the%20live%20AI%20receptionist%20call%20on%20your%20website%20and%20I%20have%20a%20question." target="_blank" rel="noopener">Chat on WhatsApp: +971 52 715 7894</a>
         <div><button type="button" class="try-again" id="tryAgainBtn">Try Again</button></div>
       </div>
@@ -349,7 +360,11 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
             waBtn: "Chat on WhatsApp: +971 52 715 7894",
             kickoff: "Hello",
             errSupport: "Live voice calls are not supported in this browser. Please open this page in Chrome to try the call — or reach our team on WhatsApp.",
-            errMic: "Microphone permission was blocked, so the call could not start. Please allow the microphone for this site in your browser settings and try again — or reach our team on WhatsApp.",
+            errMic: "The microphone is blocked for this site, so the call could not start. Follow these three steps — or reach our team on WhatsApp.",
+            micTitle: "Allow the microphone — it takes 5 seconds:",
+            micStep1: "Tap the lock icon in the address bar at the top of your browser.",
+            micStep2: "Tap Permissions, then Microphone, then Allow.",
+            micStep3: "Come back here and tap Try Again — the call will start.",
             errConnect: "The call could not be connected right now. Please try again in a moment — or reach our team on WhatsApp."
         },
         ur: {
@@ -364,7 +379,11 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
             waBtn: "واٹس ایپ پر بات کریں: ‎+971 52 715 7894",
             kickoff: "السلام علیکم",
             errSupport: "اس براؤزر میں لائیو آواز کی کال ممکن نہیں۔ براہ کرم یہ صفحہ Chrome میں کھول کر کال آزمائیں — یا ہماری ٹیم سے واٹس ایپ پر رابطہ کریں۔",
-            errMic: "مائیک کی اجازت نہیں ملی، اس لیے کال شروع نہیں ہو سکی۔ براہ کرم براؤزر کی ترتیبات میں اس سائٹ کے لیے مائیک کی اجازت دیں اور دوبارہ کوشش کریں — یا ہماری ٹیم سے واٹس ایپ پر رابطہ کریں۔",
+            errMic: "اس سائٹ کے لیے مائیک بند ہے، اس لیے کال شروع نہیں ہو سکی۔ یہ تین آسان قدم کریں — یا ہماری ٹیم سے واٹس ایپ پر رابطہ کریں۔",
+            micTitle: "مائیک کی اجازت دیں — صرف پانچ سیکنڈ لگیں گے:",
+            micStep1: "براؤزر کے اوپر ایڈریس بار میں تالے (لاک) کے نشان پر ٹیپ کریں۔",
+            micStep2: "پھر Permissions میں جا کر Microphone کو Allow کریں۔",
+            micStep3: "واپس آ کر «دوبارہ کوشش کریں» دبائیں — کال شروع ہو جائے گی۔",
             errConnect: "کال اس وقت منسلک نہیں ہو سکی۔ تھوڑی دیر بعد دوبارہ کوشش کریں — یا ہماری ٹیم سے واٹس ایپ پر رابطہ کریں۔"
         },
         ar: {
@@ -379,7 +398,11 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
             waBtn: "تحدث عبر واتساب: ‎+971 52 715 7894",
             kickoff: "مرحباً",
             errSupport: "المكالمات الصوتية المباشرة غير مدعومة في هذا المتصفح. يرجى فتح هذه الصفحة في Chrome لتجربة المكالمة — أو تواصلوا مع فريقنا عبر واتساب.",
-            errMic: "تم حظر إذن الميكروفون، فتعذّر بدء المكالمة. يرجى السماح بالميكروفون لهذا الموقع في إعدادات المتصفح والمحاولة مجدداً — أو تواصلوا مع فريقنا عبر واتساب.",
+            errMic: "الميكروفون محظور لهذا الموقع، فتعذّر بدء المكالمة. اتبعوا هذه الخطوات الثلاث — أو تواصلوا مع فريقنا عبر واتساب.",
+            micTitle: "اسمحوا بالميكروفون — يستغرق خمس ثوانٍ فقط:",
+            micStep1: "اضغطوا رمز القفل في شريط العنوان أعلى المتصفح.",
+            micStep2: "ثم اختاروا الأذونات، ثم الميكروفون، ثم سماح.",
+            micStep3: "عودوا إلى هنا واضغطوا «حاول مجدداً» — ستبدأ المكالمة.",
             errConnect: "تعذّر الاتصال بالمكالمة الآن. يرجى المحاولة بعد لحظات — أو تواصلوا مع فريقنا عبر واتساب."
         }
     };
@@ -412,6 +435,11 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
     var endLabel = document.getElementById("endLabel");
     var callError = document.getElementById("callError");
     var callErrorNote = document.getElementById("callErrorNote");
+    var micHelp = document.getElementById("micHelp");
+    var micHelpTitle = document.getElementById("micHelpTitle");
+    var micStep1 = document.getElementById("micStep1");
+    var micStep2 = document.getElementById("micStep2");
+    var micStep3 = document.getElementById("micStep3");
     var callErrorWa = document.getElementById("callErrorWa");
     var tryAgainBtn = document.getElementById("tryAgainBtn");
 
@@ -458,6 +486,10 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
         endLabel.textContent = S.endCall;
         tryAgainBtn.textContent = S.tryAgain;
         callErrorWa.textContent = S.waBtn;
+        micHelpTitle.textContent = S.micTitle;
+        micStep1.textContent = S.micStep1;
+        micStep2.textContent = S.micStep2;
+        micStep3.textContent = S.micStep3;
     }
 
     /* ============ TIMER ============ */
@@ -685,10 +717,14 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
         setPillsEnabled(true);
     }
 
-    function failCall(message) {
+    function failCall(message, isMic) {
         if (!callActive && !callScreen.hidden) { /* pehle se error dikh raha hai */ }
         teardown();
         callErrorNote.textContent = message;
+        /* Mic wali rukawat par tasveeri 3-qadam rehnumai bhi dikhao,
+           taake visitor ko khud samajh ajaye — kisi ko batana na pare */
+        micHelp.hidden = !isMic;
+        if (isMic) applyLang();
         showView("error");
     }
 
@@ -699,6 +735,7 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
             !navigator.mediaDevices.getUserMedia ||
             !(window.AudioContext || window.webkitAudioContext)) {
             callErrorNote.textContent = S.errSupport;
+            micHelp.hidden = true;
             showView("error");
             return;
         }
@@ -748,7 +785,7 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
             });
         }).catch(function (err) {
             if (!callActive) return;
-            if (err && err.message === "mic") failCall(UI[currentLang].errMic);
+            if (err && err.message === "mic") failCall(UI[currentLang].errMic, true);
             else failCall(UI[currentLang].errConnect);
         });
     }

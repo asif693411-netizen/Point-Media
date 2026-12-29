@@ -669,7 +669,12 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
                     generationConfig: {
                         responseModalities: ["AUDIO"],
                         speechConfig: {
-                            languageCode: LANG_CODE[currentLang],
+                            /* languageCode yahan NAHI bhejte: is Live model par
+                               ur-PK / ar-SA codes Google radd kar deta hai
+                               ("Unsupported language code", close 1007 — khud
+                               test kiya 2026-12-30). Baghair code ke model
+                               awaz ki zaban khud pehchan leta hai, aur Sara ki
+                               hidayaat use muntakhib zaban par rakhti hain. */
                             voiceConfig: {
                                 prebuiltVoiceConfig: { voiceName: VOICE_NAME }
                             }

@@ -10,13 +10,13 @@
 <meta name="robots" content="index, follow">
 <meta property="og:site_name" content="Point Media">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Website Design, SEO & Google Ranking Services in Dubai, UAE — Point Media">
-<meta property="og:description" content="Point Media services for UAE businesses: website design & development, website repair & improvement, SEO & Google ranking, Google Business Profile, social media management and monthly maintenance — plus reputation management and strategic media. Start with a free website audit.">
+<meta property="og:title" content="AI Voice Receptionist in Urdu, Arabic & English — Point Media">
+<meta property="og:description" content="Point Media's AI Voice Receptionist answers customers 24/7 in Urdu, Arabic and English. Try the live voice demo on this page — no sign-up.">
 <meta property="og:image" content="https://point-media.link/logo.png">
 <meta property="og:url" content="https://point-media.link/voice.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Website Design, SEO & Google Ranking Services in Dubai, UAE — Point Media">
-<meta name="twitter:description" content="Point Media services for UAE businesses: website design & development, website repair & improvement, SEO & Google ranking, Google Business Profile, social media management and monthly maintenance — plus reputation management and strategic media. Start with a free website audit.">
+<meta name="twitter:title" content="AI Voice Receptionist in Urdu, Arabic & English — Point Media">
+<meta name="twitter:description" content="Point Media's AI Voice Receptionist answers customers 24/7 in Urdu, Arabic and English. Try the live voice demo on this page — no sign-up.">
 <meta name="twitter:image" content="https://point-media.link/logo.png">
 <meta name="twitter:url" content="https://point-media.link/voice.html">
 
@@ -29,7 +29,7 @@
 
 <style>
 :root { --neon: #00f2fe; --bg: #000; --accent: #7000ff; --pink: #f100ff; --pointika: #38bdf8; }
-* { margin:0; padding:0; box-sizing:border-box; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 body { background: var(--bg); color: #fff; font-family: 'Space Grotesk', sans-serif; overflow-x: hidden; width: 100%; }
 
 /* PARTICLES BACKGROUND */
@@ -50,16 +50,16 @@ body { background: var(--bg); color: #fff; font-family: 'Space Grotesk', sans-se
 
 /* MOBILE MENU */
 .mobile-overlay {
-    position: fixed; top: 75px; right: -100%; 
-    width: auto; min-width: 150px; 
-    height: auto; padding: 12px 18px; 
-    background: rgba(255, 255, 255, 0.03); 
+    position: fixed; top: 75px; right: -100%;
+    width: auto; min-width: 150px;
+    height: auto; padding: 12px 18px;
+    background: rgba(255, 255, 255, 0.03);
     backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
     border: 1px solid rgba(0, 242, 254, 0.3); border-radius: 12px;
-    z-index: 6000; display: flex; flex-direction: column; align-items: flex-start; 
+    z-index: 6000; display: flex; flex-direction: column; align-items: flex-start;
     transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
 }
-.mobile-overlay.active { right: 15px; } 
+.mobile-overlay.active { right: 15px; }
 .mobile-overlay ul { list-style: none; width: 100%; }
 .mobile-overlay li { margin: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 5px; }
 .mobile-overlay a { font-family: 'Orbitron'; font-size: 0.75rem; color: #fff; text-decoration: none; letter-spacing: 2px; transition: 0.3s; display: block; }
@@ -103,6 +103,58 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
 .pm-work h3{font-family:'Syne';font-weight:700;font-size:1.25rem;color:#fff;margin-bottom:10px}
 .pm-work p{font-size:.95rem;color:#94a3b8;font-weight:300;line-height:1.7}
 .pm-work span{color:#00f2fe;font-family:'Syne';font-size:11px;font-weight:800;letter-spacing:1px}
+
+/* ===== AI VOICE RECEPTIONIST (self-contained, Web Speech API) ===== */
+.force-visible .title-glow, .force-visible .sub-title, .force-visible .card-main,
+.force-visible .service-item, .force-visible .cta-box { opacity: 1 !important; transform: none !important; }
+
+.recv-wrap { max-width: 760px; margin: 0 auto; }
+.lang-pills { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+.lang-pill { background: rgba(255,255,255,0.04); color: #fff; border: 1px solid rgba(255,255,255,0.18); border-radius: 50px; padding: 10px 26px; font-family: 'Syne'; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: 0.3s; }
+.lang-pill:hover { border-color: var(--neon); }
+.lang-pill.active { background: var(--neon); color: #000; border-color: var(--neon); box-shadow: 0 0 18px rgba(0,242,254,0.45); }
+
+.recv-status { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 26px; color: #94a3b8; font-size: 1rem; font-weight: 300; margin-bottom: 8px; }
+.status-dot { width: 11px; height: 11px; border-radius: 50%; background: #475569; flex: none; transition: 0.3s; }
+.status-dot.listening { background: #f100ff; box-shadow: 0 0 12px #f100ff; animation: dotPulse 1s infinite; }
+.status-dot.speaking { background: var(--neon); box-shadow: 0 0 12px var(--neon); animation: dotPulse 0.7s infinite; }
+@keyframes dotPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.45); } }
+.voice-note { color: #f5a623; font-size: 0.85rem; min-height: 20px; margin-bottom: 6px; font-weight: 300; }
+
+.mic-btn { width: 110px; height: 110px; border-radius: 50%; border: 2px solid var(--neon); background: radial-gradient(circle at 50% 35%, rgba(0,242,254,0.22), rgba(0,242,254,0.05) 70%); color: var(--neon); font-size: 42px; cursor: pointer; margin: 14px auto 6px; display: flex; align-items: center; justify-content: center; transition: 0.3s; position: relative; }
+.mic-btn:hover { transform: scale(1.05); box-shadow: 0 0 28px rgba(0,242,254,0.4); }
+.mic-btn.listening { border-color: var(--pink); color: #fff; background: radial-gradient(circle at 50% 35%, rgba(241,0,255,0.4), rgba(241,0,255,0.08) 70%); animation: micPulse 1.2s infinite; }
+.mic-btn.speaking { color: #fff; box-shadow: 0 0 30px rgba(0,242,254,0.55); }
+@keyframes micPulse { 0% { box-shadow: 0 0 0 0 rgba(241,0,255,0.45); } 70% { box-shadow: 0 0 0 24px rgba(241,0,255,0); } 100% { box-shadow: 0 0 0 0 rgba(241,0,255,0); } }
+.mic-hint { color: #64748b; font-size: 0.85rem; font-weight: 300; margin-bottom: 24px; }
+
+.chat-log { text-align: left; max-height: 340px; overflow-y: auto; padding: 20px 16px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; margin-bottom: 20px; scroll-behavior: smooth; }
+.chat-log:empty::before { content: "…"; color: #334155; }
+.msg { max-width: 85%; padding: 12px 16px; border-radius: 16px; margin-bottom: 12px; line-height: 1.65; font-size: 0.98rem; font-weight: 300; clear: both; word-wrap: break-word; }
+.msg.bot { background: rgba(0,242,254,0.09); border: 1px solid rgba(0,242,254,0.22); color: #e2f5ff; float: left; border-bottom-left-radius: 4px; }
+.msg.user { background: rgba(112,0,255,0.22); border: 1px solid rgba(112,0,255,0.45); color: #fff; float: right; border-bottom-right-radius: 4px; }
+.msg[dir="rtl"] { text-align: right; }
+.chat-log::after { content: ""; display: block; clear: both; }
+.msg .wa-inline { display: inline-block; margin-top: 10px; background: #25D366; color: #fff; padding: 9px 18px; border-radius: 50px; text-decoration: none; font-family: 'Syne'; font-size: 0.8rem; font-weight: 800; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 22px; }
+.chip { background: rgba(255,255,255,0.04); border: 1px solid rgba(0,242,254,0.3); color: #cffafe; border-radius: 50px; padding: 10px 18px; font-size: 0.9rem; font-family: 'Space Grotesk'; cursor: pointer; transition: 0.3s; }
+.chip:hover { background: rgba(0,242,254,0.14); border-color: var(--neon); }
+
+.type-row { display: flex; gap: 10px; max-width: 560px; margin: 0 auto; }
+.type-row input { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.16); border-radius: 50px; padding: 13px 20px; color: #fff; font-family: 'Space Grotesk'; font-size: 0.95rem; outline: none; min-width: 0; }
+.type-row input:focus { border-color: var(--neon); }
+.type-row input::placeholder { color: #64748b; }
+.type-row button { background: var(--neon); color: #000; border: none; border-radius: 50px; padding: 13px 24px; font-family: 'Syne'; font-weight: 800; font-size: 0.85rem; cursor: pointer; transition: 0.3s; flex: none; }
+.type-row button:hover { box-shadow: 0 0 18px rgba(0,242,254,0.5); }
+.type-row[dir="rtl"] input { text-align: right; }
+
+.recv-info { position: relative; z-index: 10; max-width: 900px; margin: 0 auto; padding: 10px 20px 60px; line-height: 1.75; color: #fff; }
+.recv-info h2 { margin-top: 45px; }
+.recv-info p, .recv-info li { color: #cbd5e1; font-weight: 300; }
+.recv-info ul, .recv-info ol { padding-left: 22px; }
+.recv-info h3 { font-family: 'Syne'; color: #fff; margin-top: 22px; }
+.wa-big { display: inline-block; background: #25D366; color: #fff; padding: 15px 26px; border-radius: 10px; font-weight: 800; text-decoration: none; margin-top: 12px; }
 </style>
 <link rel="icon" type="image/png" sizes="1024x1024" href="https://point-media.link/logo.png">
 <link rel="shortcut icon" type="image/png" href="https://point-media.link/logo.png">
@@ -118,10 +170,10 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
     <ul class="nav-menu">
         <li><a href="index.html">HOME</a></li>
         <li><a href="about.html">ABOUT</a></li>
-        <li><a href="services.html" class="active">SERVICES</a></li>
+        <li><a href="services.html">SERVICES</a></li>
         <li><a href="founder.html">FOUNDER</a></li>
         <li><a href="press.html">PRESS</a></li>
-        <li><a href="audit.html">FREE AUDIT</a></li><li><a href="https://scanner.point-media.link/">SCANNER</a></li><li><a href="voice.html">VOICE AI</a></li><li><a href="kitab.html">BOOK</a></li><li><a href="contact.html">CONTACT</a></li>
+        <li><a href="audit.html">FREE AUDIT</a></li><li><a href="https://scanner.point-media.link/">SCANNER</a></li><li><a href="voice.html" class="active">VOICE AI</a></li><li><a href="kitab.html">BOOK</a></li><li><a href="contact.html">CONTACT</a></li>
     </ul>
     <div class="menu-toggle" id="openMenu"><i class="fas fa-bars"></i></div>
   </div>
@@ -138,16 +190,44 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
     </ul>
 </div>
 
-<section style="position:relative;z-index:10;max-width:900px;margin:0 auto;padding:120px 20px 40px;line-height:1.75;color:#fff">
-<h1>AI Voice Receptionist — Urdu, Arabic &amp; English</h1>
-<p>Your business phone, answered day and night, in your customer's own language. Point Media's AI Voice Receptionist picks up every call, answers questions, books appointments and sends WhatsApp confirmations — even at 3am, even on holidays, even when your staff is busy.</p>
-<h2>Try the free demo</h2>
-<p>Hear it yourself in Urdu, Arabic and English. No sign-up, no charge, as many times as you like:</p>
-<p><a href="https://scanner.point-media.link/voice" style="display:inline-block;background:#f5a623;color:#0a1226;padding:15px 26px;border-radius:10px;font-weight:800;text-decoration:none">▶ Listen to the voice demo</a></p>
+<section class="services-section">
+  <h1 class="title-glow" id="main-title">AI VOICE RECEPTIONIST</h1>
+  <p class="sub-title" id="sub-title">Talk to our receptionist right here — in English, Urdu or Arabic. Ask about prices, services, or the free website check.</p>
+
+  <div class="card-main" id="service-card">
+    <div class="recv-wrap">
+      <span class="brand-badge bg-pointmedia">POINT MEDIA • LIVE DEMO</span>
+      <h2 style="margin-bottom:18px;">Meet Sara — Our AI Receptionist</h2>
+
+      <div class="lang-pills" role="group" aria-label="Choose language">
+        <button type="button" class="lang-pill active" data-lang="en">English</button>
+        <button type="button" class="lang-pill" data-lang="ur">اردو</button>
+        <button type="button" class="lang-pill" data-lang="ar">العربية</button>
+      </div>
+
+      <div class="recv-status"><span class="status-dot" id="statusDot"></span><span id="statusText">Choose a language, then tap the microphone.</span></div>
+      <div class="voice-note" id="voiceNote"></div>
+
+      <button type="button" class="mic-btn" id="micBtn" aria-label="Speak to the receptionist"><i class="fas fa-microphone"></i></button>
+      <div class="mic-hint" id="micHint">Tap and speak — or tap a question below, or type your question.</div>
+
+      <div class="chat-log" id="chatLog" aria-live="polite"></div>
+
+      <div class="chips" id="chips"></div>
+
+      <form class="type-row" id="typeRow">
+        <input type="text" id="typeInput" placeholder="Type your question here…" autocomplete="off">
+        <button type="submit" id="sendBtn">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="recv-info">
 <h2>How it helps your business</h2>
 <ul>
 <li><b>No missed calls, no lost customers.</b> Every call is answered, so every buyer hears a professional welcome instead of a ringing phone.</li>
-<li><b>Three languages, one receptionist.</b> Urdu, Arabic and English with correct pronunciation, so every customer feels understood.</li>
+<li><b>Three languages, one receptionist.</b> Urdu, Arabic and English, so every customer feels understood.</li>
 <li><b>Appointments booked automatically.</b> The assistant offers available times and sends the confirmation straight to the customer's WhatsApp.</li>
 <li><b>Cheaper than a salary.</b> A human receptionist costs thousands of dirhams a month and works limited hours. This works 24/7 for a fraction of that.</li>
 <li><b>Your staff focuses on real work.</b> Routine questions about timings, prices and location are handled instantly.</li>
@@ -164,33 +244,508 @@ footer { text-align: center; padding: 60px 20px; font-family: 'Orbitron'; font-s
 </ol>
 <h2>Frequently Asked Questions</h2>
 <h3>Does it sound like a robot?</h3>
-<p>No. It uses a professional natural voice with correct Urdu, Arabic and English pronunciation. Listen to the demo above and judge yourself.</p>
+<p>The demo on this page uses the most natural voice available on your own device, at a natural speaking speed. The full phone version we install for clients uses a professional studio-grade voice. Try the demo above and judge yourself.</p>
 <h3>What does it cost?</h3>
 <p>It depends on your call volume. The demo is free. Message us on WhatsApp and we will quote a fixed setup and monthly price before any work begins.</p>
 <h3>How do I start?</h3>
 <p>Message Point Media on WhatsApp at +971 52 715 7894 and say you want the AI Voice Receptionist.</p>
-<p><a href="https://wa.me/971527157894?text=Hello%20Point%20Media%2C%20I%20want%20the%20AI%20Voice%20Receptionist%20for%20my%20business." style="display:inline-block;background:#25D366;color:#fff;padding:15px 26px;border-radius:10px;font-weight:800;text-decoration:none">Chat on WhatsApp: +971 52 715 7894</a></p>
+<p><a class="wa-big" href="https://wa.me/971527157894?text=Hello%20Point%20Media%2C%20I%20want%20the%20AI%20Voice%20Receptionist%20for%20my%20business.">Chat on WhatsApp: +971 52 715 7894</a></p>
 </section>
 <footer>© 2026 POINT MEDIA • DIGITAL MEDIA EXCELLENCE • FOUNDER: SYED ASIF ALI</footer>
 
 <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script>
-    particlesJS('particles-js', {
-        "particles": { "number": { "value": 90 }, "color": { "value": "#00f2fe" }, "opacity": { "value": 0.2 }, "size": { "value": 2 }, "line_linked": { "enable": true, "distance": 150, "color": "#00f2fe", "opacity": 0.15 }, "move": { "enable": true, "speed": 1.2 } }
+    if (window.particlesJS) {
+        particlesJS('particles-js', {
+            "particles": { "number": { "value": 90 }, "color": { "value": "#00f2fe" }, "opacity": { "value": 0.2 }, "size": { "value": 2 }, "line_linked": { "enable": true, "distance": 150, "color": "#00f2fe", "opacity": 0.15 }, "move": { "enable": true, "speed": 1.2 } }
+        });
+    }
+    window.addEventListener('load', function () {
+        if (window.gsap) {
+            var tl = gsap.timeline();
+            tl.to("#main-title", { opacity: 1, y: 0, duration: 1.2, ease: "expo.out" })
+              .to("#sub-title", { opacity: 1, duration: 1 }, "-=0.7")
+              .to("#service-card", { opacity: 1, y: 0, duration: 1.2, ease: "power4.out" }, "-=0.8");
+        } else {
+            document.body.classList.add('force-visible');
+        }
     });
-    window.onload = () => {
-        const tl = gsap.timeline();
-        tl.to("#main-title", { opacity: 1, y: 0, duration: 1.2, ease: "expo.out" })
-          .to("#sub-title", { opacity: 1, duration: 1 }, "-=0.7")
-          .to("#service-card", { opacity: 1, y: 0, duration: 1.2, ease: "power4.out" }, "-=0.8")
-          .to(".service-item", { opacity: 1, scale: 1, duration: 0.8, stagger: 0.2, ease: "power2.out" }, "-=0.5")
-          .to("#cta-box", { opacity: 1, duration: 1.2 }, "-=0.3");
+    var openBtn = document.getElementById('openMenu');
+    var overlay = document.getElementById('mobileOverlay');
+    if (openBtn && overlay) {
+        openBtn.onclick = function (e) { e.stopPropagation(); overlay.classList.toggle('active'); };
+        document.addEventListener('click', function () { overlay.classList.remove('active'); });
+    }
+</script>
+
+<script>
+(function () {
+    "use strict";
+
+    /* ============ CONFIG ============ */
+    var WA_NUMBER = "971527157894";
+    var WA_TEXT = "Hello Point Media, I was talking to your AI receptionist on your website and I have a question.";
+    var WA_LINK = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(WA_TEXT);
+    var RATE = 0.97;   /* natural conversation speed */
+    var PITCH = 1.0;
+
+    var LANGS = {
+        en: { recog: "en-US", voicePref: ["en-US", "en-GB", "en"], dir: "ltr",
+              sendLabel: "Send", typePlaceholder: "Type your question here…" },
+        ur: { recog: "ur-PK", voicePref: ["ur-PK", "ur-IN", "ur"], dir: "rtl",
+              sendLabel: "بھیجیں", typePlaceholder: "اپنا سوال یہاں لکھیں…" },
+        ar: { recog: "ar-SA", voicePref: ["ar-SA", "ar-EG", "ar-AE", "ar"], dir: "rtl",
+              sendLabel: "إرسال", typePlaceholder: "اكتب سؤالك هنا…" }
     };
-    const openBtn = document.getElementById('openMenu');
-    const overlay = document.getElementById('mobileOverlay');
-    openBtn.onclick = (e) => { e.stopPropagation(); overlay.classList.toggle('active'); };
-    document.addEventListener('click', () => { overlay.classList.remove('active'); });
+
+    /* ============ ANSWER SCRIPT (real Point Media facts only) ============ */
+    var SCRIPT = {
+        en: {
+            greeting: "Hello, and welcome to Point Media. My name is Sara, how may I help you today? You can ask me about our website prices, our services, or the free website health check.",
+            price: "A complete business website starts from 499 dirhams, one time. The final price depends on how many pages you need. Would you like a free check of your current website first?",
+            services: "We build business websites, repair and secure existing websites, and look after them with a monthly care plan. We also design logos, set up membership systems, and run a free website health check. Which of these would you like to know more about?",
+            freecheck: "The free health check is simple. Visit scanner dot point media dot link, type your website address, and you will see a full report on its security, speed and Google readiness, with the actual evidence for every mark. It is completely free, and there is no sign-up.",
+            repair: "Yes, we repair and secure existing websites. If your site is slow, broken or has been hacked, we fix it, secure it, and hand it back clean. Send us your website address on WhatsApp and we will check it for free first.",
+            care: "Our monthly care plan costs 99 dirhams per month. It covers updates, security checks, backups and small changes, so your website stays safe and up to date without you worrying about it.",
+            logo: "Yes, we design professional logos and complete brand identities. Tell us about your business on WhatsApp, and we will show you options and a fixed price before any work begins.",
+            membership: "Our membership system gives your organisation online member records, member cards with photos, and payment tracking, all in one place. Message us on WhatsApp and we will show you how it works.",
+            receptionist: "The receptionist you are talking to right now is a small taste of what we install for businesses. The full version answers your business phone 24 hours a day, in English, Urdu and Arabic, books appointments, and sends WhatsApp confirmations. The price depends on your call volume, so message us on WhatsApp for a fixed quote.",
+            delivery: "A standard business website is usually ready within a few days, once we have your text and photos. We confirm the exact timeline before we start, so there are no surprises.",
+            hours: "We are an online business, so you can reach us any time. The fastest way is WhatsApp, and we reply during working hours, usually the same day.",
+            location: "Point Media is based in the United Arab Emirates, and we work with businesses in the UAE and around the world. Everything is handled online, so distance is never a problem.",
+            contact: "The best way to reach us is WhatsApp, at plus 971, 52, 715, 7894. Tap the WhatsApp button and you can talk to our team directly. Shall I open it for you?",
+            founder: "Point Media was founded by Syed Asif Ali, a UAE-based entrepreneur. He also founded Pointika, our sister brand for digital storytelling and media.",
+            thanks: "You are most welcome. Is there anything else I can help you with?",
+            bye: "Thank you for visiting Point Media. We look forward to hearing from you on WhatsApp. Have a great day.",
+            fallback: "That is a good question, and I want to give you the right answer rather than guess. Our team can answer it properly on WhatsApp, at plus 971, 52, 715, 7894. Tap the button below and ask them directly, they usually reply the same day.",
+            waButton: "Chat on WhatsApp",
+            statusReady: "Ready — tap the microphone and speak.",
+            statusListening: "Listening… speak now.",
+            statusSpeaking: "Sara is speaking… tap the microphone to stop.",
+            statusThinking: "One moment…",
+            statusNoMic: "Voice input is not supported in this browser — please type your question or tap one below.",
+            micHint: "Tap and speak — or tap a question below, or type your question.",
+            noVoiceNote: "Note: your device has no English voice installed, so answers are shown as text.",
+            chips: [
+                { q: "What does a website cost?", intent: "price" },
+                { q: "What is the free website check?", intent: "freecheck" },
+                { q: "What services do you offer?", intent: "services" },
+                { q: "What is the monthly care plan?", intent: "care" },
+                { q: "How can I contact you?", intent: "contact" }
+            ]
+        },
+        ur: {
+            greeting: "السلام علیکم، پوائنٹ میڈیا میں خوش آمدید۔ میرا نام سارہ ہے، میں آپ کی کیا مدد کر سکتی ہوں؟ آپ مجھ سے ویب سائٹ کی قیمت، ہماری خدمات، یا مفت ویب سائٹ چیک کے بارے میں پوچھ سکتے ہیں۔",
+            price: "ایک مکمل کاروباری ویب سائٹ 499 درہم سے شروع ہوتی ہے، یہ ایک ہی بار کی قیمت ہے۔ حتمی قیمت اس پر ہے کہ آپ کو کتنے صفحات چاہئیں۔ کیا آپ پہلے اپنی موجودہ ویب سائٹ کا مفت چیک کرانا چاہیں گے؟",
+            services: "ہم کاروباری ویب سائٹس بناتے ہیں، موجودہ ویب سائٹس کی مرمت اور حفاظت کرتے ہیں، اور ماہانہ دیکھ بھال کا منصوبہ بھی دیتے ہیں۔ اس کے علاوہ ہم لوگو ڈیزائن، ممبرشپ سسٹم، اور مفت ویب سائٹ ہیلتھ چیک بھی فراہم کرتے ہیں۔ آپ کس کے بارے میں مزید جاننا چاہیں گے؟",
+            freecheck: "مفت ہیلتھ چیک بہت آسان ہے۔ scanner.point-media.link پر جائیں، اپنی ویب سائٹ کا پتہ لکھیں، اور آپ کو اس کی حفاظت، رفتار اور گوگل تیاری کی مکمل رپورٹ مل جائے گی، ہر نمبر کے ثبوت کے ساتھ۔ یہ بالکل مفت ہے اور سائن اپ کی بھی ضرورت نہیں۔",
+            repair: "جی ہاں، ہم موجودہ ویب سائٹس کی مرمت اور حفاظت کرتے ہیں۔ اگر آپ کی سائٹ سست ہے، خراب ہے یا ہیک ہو گئی ہے، تو ہم اسے ٹھیک کر کے، محفوظ بنا کر واپس دیتے ہیں۔ اپنی ویب سائٹ کا پتہ واٹس ایپ پر بھیجیں، ہم پہلے مفت چیک کر کے بتائیں گے۔",
+            care: "ہمارا ماہانہ دیکھ بھال منصوبہ 99 درہم ماہانہ ہے۔ اس میں اپڈیٹس، حفاظتی جانچ، بیک اپ اور چھوٹی تبدیلیاں شامل ہیں، تاکہ آپ کی ویب سائٹ محفوظ اور تازہ رہے اور آپ کو فکر نہ کرنی پڑے۔",
+            logo: "جی ہاں، ہم پیشہ ورانہ لوگو اور مکمل برانڈ شناخت ڈیزائن کرتے ہیں۔ واٹس ایپ پر اپنے کاروبار کے بارے میں بتائیں، ہم کام شروع ہونے سے پہلے آپ کو نمونے اور پکی قیمت بتا دیں گے۔",
+            membership: "ہمارا ممبرشپ سسٹم آپ کی تنظیم کو آن لائن ممبر ریکارڈ، تصویر والے ممبر کارڈ، اور ادائیگیوں کا حساب ایک ہی جگہ دیتا ہے۔ واٹس ایپ پر رابطہ کریں، ہم آپ کو اس کا طریقہ دکھا دیں گے۔",
+            receptionist: "جس ریسپشنسٹ سے آپ اس وقت بات کر رہے ہیں، یہ اسی خدمت کا چھوٹا سا نمونہ ہے جو ہم کاروباروں کے لیے لگاتے ہیں۔ مکمل ورژن آپ کے کاروباری فون کا جواب دن رات دیتا ہے، انگریزی، اردو اور عربی میں، اپائنٹمنٹ بک کرتا ہے اور واٹس ایپ پر تصدیق بھیجتا ہے۔ قیمت آپ کی کالوں کی تعداد پر ہے، اس لیے پکی قیمت کے لیے واٹس ایپ پر رابطہ کریں۔",
+            delivery: "ایک عام کاروباری ویب سائٹ عموماً چند دنوں میں تیار ہو جاتی ہے، جب آپ کا متن اور تصاویر مل جائیں۔ ہم شروع کرنے سے پہلے پکا وقت بتا دیتے ہیں، تاکہ کوئی حیرانی نہ ہو۔",
+            hours: "ہم آن لائن کاروبار ہیں، اس لیے آپ کسی بھی وقت رابطہ کر سکتے ہیں۔ سب سے تیز طریقہ واٹس ایپ ہے، اور ہم کام کے اوقات میں جواب دیتے ہیں، عموماً اسی دن۔",
+            location: "پوائنٹ میڈیا متحدہ عرب امارات میں قائم ہے، اور ہم امارات اور دنیا بھر کے کاروباروں کے ساتھ کام کرتے ہیں۔ سارا کام آن لائن ہوتا ہے، اس لیے فاصلہ کبھی مسئلہ نہیں بنتا۔",
+            contact: "ہم سے رابطے کا بہترین طریقہ واٹس ایپ ہے، نمبر ہے صفر صفر نو سات ایک، پانچ دو، سات ایک پانچ، سات آٹھ نو چار۔ نیچے واٹس ایپ بٹن دبائیں اور ہماری ٹیم سے براہ راست بات کریں۔ کیا میں آپ کے لیے واٹس ایپ کھول دوں؟",
+            founder: "پوائنٹ میڈیا کی بنیاد سید آصف علی نے رکھی، جو متحدہ عرب امارات میں مقیم کاروباری شخصیت ہیں۔ انہوں نے ہماری سسٹر برانڈ پوائنٹیکا بھی بنائی، جو ڈیجیٹل کہانی اور میڈیا کے لیے ہے۔",
+            thanks: "بہت شکریہ، خوش آمدید۔ کیا میں آپ کی کوئی اور مدد کر سکتی ہوں؟",
+            bye: "پوائنٹ میڈیا میں آنے کا شکریہ۔ ہم واٹس ایپ پر آپ کے پیغام کے منتظر رہیں گے۔ آپ کا دن اچھا گزرے۔",
+            fallback: "یہ اچھا سوال ہے، اور میں اندازے کے بجائے آپ کو درست جواب دینا چاہتی ہوں۔ ہماری ٹیم واٹس ایپ پر اس کا صحیح جواب دے گی، نمبر ہے صفر صفر نو سات ایک، پانچ دو، سات ایک پانچ، سات آٹھ نو چار۔ نیچے بٹن دبائیں اور براہ راست پوچھیں، عموماً اسی دن جواب مل جاتا ہے۔",
+            waButton: "واٹس ایپ پر بات کریں",
+            statusReady: "تیار ہے — مائیک دبائیں اور بولیں۔",
+            statusListening: "سن رہی ہوں… اب بولیں۔",
+            statusSpeaking: "سارہ بول رہی ہے… روکنے کے لیے مائیک دبائیں۔",
+            statusThinking: "ایک لمحہ…",
+            statusNoMic: "اس براؤزر میں آواز سے لکھنا ممکن نہیں — براہ کرم اپنا سوال لکھیں یا نیچے سے منتخب کریں۔",
+            micHint: "مائیک دبا کر بولیں — یا نیچے کوئی سوال دبائیں، یا لکھ کر پوچھیں۔",
+            noVoiceNote: "نوٹ: آپ کے آلے میں اردو آواز موجود نہیں، اس لیے جوابات صرف لکھ کر دکھائے جائیں گے۔",
+            chips: [
+                { q: "ویب سائٹ کی قیمت کیا ہے؟", intent: "price" },
+                { q: "مفت ویب سائٹ چیک کیا ہے؟", intent: "freecheck" },
+                { q: "آپ کی خدمات کیا ہیں؟", intent: "services" },
+                { q: "ماہانہ دیکھ بھال منصوبہ کیا ہے؟", intent: "care" },
+                { q: "رابطہ کیسے کروں؟", intent: "contact" }
+            ]
+        },
+        ar: {
+            greeting: "مرحباً بكم في بوينت ميديا. اسمي سارة، كيف يمكنني مساعدتكم اليوم؟ يمكنكم سؤالي عن أسعار المواقع، أو خدماتنا، أو فحص الموقع المجاني.",
+            price: "يبدأ سعر موقع أعمال متكامل من 499 درهماً، دفعة واحدة. والسعر النهائي يعتمد على عدد الصفحات التي تحتاجونها. هل تودون أولاً فحص موقعكم الحالي مجاناً؟",
+            services: "نحن نصمم مواقع الأعمال، ونصلح المواقع الحالية ونؤمّنها، ونتابعها بخطة رعاية شهرية. كما نصمم الشعارات، ونجهّز أنظمة العضوية، ونقدّم فحصاً مجانياً لسلامة الموقع. أيّها تودون معرفة المزيد عنه؟",
+            freecheck: "الفحص المجاني بسيط جداً. زوروا scanner.point-media.link، واكتبوا عنوان موقعكم، وستظهر لكم تقارير كاملة عن الأمان والسرعة والجاهزية لغوغل، مع الدليل الفعلي لكل علامة. إنه مجاني تماماً، ولا يحتاج إلى تسجيل.",
+            repair: "نعم، نحن نصلح المواقع الحالية ونؤمّنها. إذا كان موقعكم بطيئاً أو معطّلاً أو تم اختراقه، نصلحه ونؤمّنه ونعيده إليكم نظيفاً. أرسلوا إلينا عنوان موقعكم عبر واتساب وسنفحصه مجاناً أولاً.",
+            care: "خطة الرعاية الشهرية لدينا تكلف 99 درهماً في الشهر. وتشمل التحديثات وفحوصات الأمان والنسخ الاحتياطي والتغييرات الصغيرة، ليبقى موقعكم آمناً ومحدّثاً دون أن تقلقوا بشأنه.",
+            logo: "نعم، نصمم شعارات احترافية وهويات بصرية متكاملة. أخبرونا عن نشاطكم عبر واتساب، وسنعرض عليكم الخيارات وسعراً ثابتاً قبل بدء أي عمل.",
+            membership: "يمنحكم نظام العضوية لدينا سجلات أعضاء عبر الإنترنت، وبطاقات عضوية بالصور، ومتابعة للمدفوعات، كل ذلك في مكان واحد. راسلونا عبر واتساب وسنريكم كيف يعمل.",
+            receptionist: "موظفة الاستقبال التي تتحدثون معها الآن هي نموذج صغير مما نركّبه للشركات. النسخة الكاملة ترد على هاتف عملكم على مدار الساعة، بالإنجليزية والأردية والعربية، وتحجز المواعيد وترسل التأكيدات عبر واتساب. السعر يعتمد على حجم مكالماتكم، لذا راسلونا عبر واتساب للحصول على سعر ثابت.",
+            delivery: "عادةً يكون موقع الأعمال القياسي جاهزاً خلال بضعة أيام، بمجرد أن تصلنا النصوص والصور. ونؤكد لكم المدة الدقيقة قبل أن نبدأ، فلا توجد مفاجآت.",
+            hours: "نحن نعمل عبر الإنترنت، لذا يمكنكم التواصل معنا في أي وقت. وأسرع وسيلة هي واتساب، ونرد خلال ساعات العمل، وعادة في نفس اليوم.",
+            location: "يقع مقر بوينت ميديا في دولة الإمارات العربية المتحدة، ونعمل مع شركات في الإمارات وحول العالم. كل شيء يتم عبر الإنترنت، فالمسافة ليست مشكلة أبداً.",
+            contact: "أفضل وسيلة للتواصل معنا هي واتساب، على الرقم: صفر صفر تسعة سبعة واحد، خمسة اثنان، سبعة واحد خمسة، سبعة ثمانية تسعة أربعة. اضغطوا زر واتساب وتحدثوا مع فريقنا مباشرة. هل أفتحه لكم؟",
+            founder: "أسس بوينت ميديا سيد آصف علي، وهو رائد أعمال مقيم في دولة الإمارات. كما أسس بوينتيكا، علامتنا الشقيقة للسرد الرقمي والإعلام.",
+            thanks: "أهلاً وسهلاً بكم دائماً. هل من شيء آخر أستطيع مساعدتكم فيه؟",
+            bye: "شكراً لزيارتكم بوينت ميديا. نتطلع إلى رسالتكم عبر واتساب. نتمنى لكم يوماً سعيداً.",
+            fallback: "هذا سؤال جيد، وأفضّل أن أعطيكم الإجابة الصحيحة بدلاً من التخمين. فريقنا يستطيع الإجابة عنه بشكل صحيح عبر واتساب، على الرقم: صفر صفر تسعة سبعة واحد، خمسة اثنان، سبعة واحد خمسة، سبعة ثمانية تسعة أربعة. اضغطوا الزر أدناه واسألوهم مباشرة، وعادة يردون في نفس اليوم.",
+            waButton: "تحدث عبر واتساب",
+            statusReady: "جاهزة — اضغطوا الميكروفون وتحدثوا.",
+            statusListening: "أستمع إليكم… تحدثوا الآن.",
+            statusSpeaking: "سارة تتحدث الآن… اضغطوا الميكروفون للإيقاف.",
+            statusThinking: "لحظة واحدة…",
+            statusNoMic: "الإدخال الصوتي غير مدعوم في هذا المتصفح — يرجى كتابة سؤالكم أو اختيار أحد الأسئلة أدناه.",
+            micHint: "اضغطوا وتحدثوا — أو اختاروا سؤالاً أدناه، أو اكتبوا سؤالكم.",
+            noVoiceNote: "ملاحظة: لا توجد أصوات عربية مثبّتة على جهازكم، لذا ستظهر الإجابات كنص فقط.",
+            chips: [
+                { q: "كم سعر الموقع الإلكتروني؟", intent: "price" },
+                { q: "ما هو فحص الموقع المجاني؟", intent: "freecheck" },
+                { q: "ما هي خدماتكم؟", intent: "services" },
+                { q: "ما هي خطة الرعاية الشهرية؟", intent: "care" },
+                { q: "كيف أتواصل معكم؟", intent: "contact" }
+            ]
+        }
+    };
+
+    /* Keyword rules — order matters, first match wins */
+    var INTENTS = [
+        { name: "bye", words: ["bye", "goodbye", "see you", "الوداع", "خدا حافظ", "اللہ حافظ", "مع السلامة", "إلى اللقاء"] },
+        { name: "thanks", words: ["thank", "shukriya", "شکریہ", "شكرا", "مشكور"] },
+        { name: "freecheck", words: ["free check", "free website check", "website check", "free audit", "health check", "scanner", "scan", "audit", "check", "مفت چیک", "چیک کیا", "چیک", "سکینر", "اسکین", "فحص مجاني", "فحص الموقع", "الماسح", "فحص"] },
+        { name: "price", words: ["price", "cost", "how much", "rate", "charge", "fee", "قیمت", "کتنے", "کتنا", "پیسے", "درہم", "سعر", "كم يكلف", "التكلفة", "الأسعار", "درهم", "بكم"] },
+        { name: "care", words: ["care plan", "maintenance", "monthly", "دیکھ بھال", "ماہانہ", "رعاية", "صيانة", "شهري"] },
+        { name: "repair", words: ["repair", "fix my", "hacked", "security", "secure", "مرمت", "ٹھیک کر", "ہیک", "حفاظت", "إصلاح", "اختراق", "أمان", "حماية"] },
+        { name: "logo", words: ["logo", "branding", "brand identity", "لوگو", "برانڈ", "شعار", "هوية بصرية", "علامة"] },
+        { name: "membership", words: ["membership", "member card", "ممبرشپ", "ممبر", "رکنیت", "عضوية", "بطاقة عضو"] },
+        { name: "receptionist", words: ["receptionist", "voice", "phone answering", "ریسپشن", "آواز", "استقبال", "موظفة", "الرد على الهاتف", "صوت"] },
+        { name: "delivery", words: ["how long", "delivery", "timeline", "days", "کتنے دن", "وقت لگے", "ترسیل", "كم يوم", "المدة", "متى يكون جاهز"] },
+        { name: "hours", words: ["timing", "hours", "open", "when can i call", "اوقات", "وقت کیا", "ساعات", "مواعيد", "متى تفتحون"] },
+        { name: "location", words: ["where are you", "location", "based", "address", "کہاں", "پتہ", "مقام", "أين تقع", "العنوان", "مقر"] },
+        { name: "contact", words: ["contact", "whatsapp", "phone number", "call you", "talk to", "human", "رابطہ", "نمبر", "واٹس ایپ", "بات کرنی", "تواصل", "اتصال", "رقم", "هاتف", "واتساب"] },
+        { name: "founder", words: ["founder", "owner", "who made", "asif", "بانی", "مالک", "آصف", "المؤسس", "آصف", "المالك"] },
+        { name: "services", words: ["service", "offer", "what do you do", "خدمات", "کیا کرتے", "خدماتكم", "ماذا تقدم", "تعملون"] },
+        { name: "greeting", words: ["hello", "hi", "hey", "salam", "سلام", "السلام", "مرحبا", "ہیلو", "آداب"] }
+    ];
+
+    function matchIntent(text) {
+        var t = " " + (text || "").toLowerCase().replace(/[؟?۔.,!،؛:]/g, " ") + " ";
+        for (var i = 0; i < INTENTS.length; i++) {
+            for (var j = 0; j < INTENTS[i].words.length; j++) {
+                var w = INTENTS[i].words[j];
+                if (/^[a-z ]+$/.test(w) && w.length <= 3) {
+                    /* short English words must match as whole words, not inside other words */
+                    if (new RegExp("\\b" + w + "\\b").test(t)) return INTENTS[i].name;
+                } else if (t.indexOf(w) !== -1) {
+                    return INTENTS[i].name;
+                }
+            }
+        }
+        return "fallback";
+    }
+
+    /* ============ ELEMENTS ============ */
+    var chatLog = document.getElementById("chatLog");
+    var micBtn = document.getElementById("micBtn");
+    var statusText = document.getElementById("statusText");
+    var statusDot = document.getElementById("statusDot");
+    var voiceNote = document.getElementById("voiceNote");
+    var micHint = document.getElementById("micHint");
+    var chipsBox = document.getElementById("chips");
+    var typeRow = document.getElementById("typeRow");
+    var typeInput = document.getElementById("typeInput");
+    var sendBtn = document.getElementById("sendBtn");
+    var pills = document.querySelectorAll(".lang-pill");
+
+    var currentLang = "en";
+    var speaking = false;
+    var listening = false;
+    var speakToken = 0;
+    var greeted = { en: false, ur: false, ar: false };
+
+    function setStatus(mode, text) {
+        statusText.textContent = text;
+        statusDot.className = "status-dot" + (mode ? " " + mode : "");
+        micBtn.classList.toggle("listening", mode === "listening");
+        micBtn.classList.toggle("speaking", mode === "speaking");
+    }
+
+    /* ============ VOICE SELECTION — the heart of the quality fix ============ */
+    var allVoices = [];
+    function refreshVoices() {
+        if (!("speechSynthesis" in window)) return;
+        var v = speechSynthesis.getVoices();
+        if (v && v.length) allVoices = v;
+    }
+    if ("speechSynthesis" in window) {
+        refreshVoices();
+        if (typeof speechSynthesis.onvoiceschanged !== "undefined") {
+            speechSynthesis.onvoiceschanged = function () { refreshVoices(); updateVoiceNote(); };
+        }
+        /* Some browsers populate voices late — poll briefly as a safety net */
+        var vp = 0;
+        var vTimer = setInterval(function () {
+            refreshVoices();
+            if (allVoices.length || ++vp > 20) { clearInterval(vTimer); updateVoiceNote(); }
+        }, 250);
+    }
+
+    function scoreVoice(voice, prefs) {
+        var name = (voice.name || "").toLowerCase();
+        var vlang = (voice.lang || "").toLowerCase().replace(/_/g, "-");
+        var score = -1, i, p;
+        for (i = 0; i < prefs.length; i++) {
+            p = prefs[i].toLowerCase();
+            if (vlang === p) { score = 100 - i * 8; break; }
+            if (vlang.indexOf(p + "-") === 0 || vlang === p.split("-")[0]) { score = 60 - i * 8; break; }
+        }
+        if (score < 0) return -1;
+        if (name.indexOf("natural") !== -1) score += 45;
+        if (name.indexOf("neural") !== -1) score += 45;
+        if (name.indexOf("premium") !== -1) score += 40;
+        if (name.indexOf("enhanced") !== -1) score += 35;
+        if (name.indexOf("google") !== -1) score += 30;
+        if (name.indexOf("microsoft") !== -1) score += 20;
+        if (name.indexOf("online") !== -1) score += 12;
+        /* newer neural-generation voice names sound noticeably more human */
+        if (/jenny|aria|ana|ava|emma|guy|andrew|brian|christopher|eric|steffan|libby|ryan|sonia/.test(name)) score += 12;
+        if (/samantha|alex/.test(name)) score += 10;
+        if (name.indexOf("compact") !== -1) score -= 25;
+        if (name.indexOf("eloquence") !== -1) score -= 25;
+        if (name.indexOf("whisper") !== -1) score -= 15;
+        return score;
+    }
+
+    function pickVoice(langKey) {
+        if (!allVoices.length) return null;
+        var prefs = LANGS[langKey].voicePref;
+        var best = null, bestScore = -1;
+        for (var i = 0; i < allVoices.length; i++) {
+            var s = scoreVoice(allVoices[i], prefs);
+            if (s > bestScore) { bestScore = s; best = allVoices[i]; }
+        }
+        return bestScore >= 0 ? best : null;
+    }
+
+    function updateVoiceNote() {
+        if (!("speechSynthesis" in window)) {
+            voiceNote.textContent = "Voice is not supported in this browser — answers are shown as text.";
+            return;
+        }
+        voiceNote.textContent = pickVoice(currentLang) ? "" : SCRIPT[currentLang].noVoiceNote;
+    }
+
+    /* ============ SPEAKING ============ */
+    function splitSentences(text) {
+        var parts = text.match(/[^.!?۔؟\n]+[.!?۔؟]*\s*/g);
+        if (!parts) return [text];
+        return parts.map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 0; });
+    }
+
+    var resumeTimer = null;
+    function stopResumeTimer() { if (resumeTimer) { clearInterval(resumeTimer); resumeTimer = null; } }
+
+    function speak(text, langKey) {
+        var S = SCRIPT[langKey];
+        if (!("speechSynthesis" in window)) { setStatus("", S.statusReady); return; }
+        var voice = pickVoice(langKey);
+        if (!voice) { setStatus("", S.statusReady); return; } /* no voice for this language — text only, note already shown */
+        stopSpeaking();
+        var token = ++speakToken;
+        speaking = true;
+        setStatus("speaking", S.statusSpeaking);
+        var sentences = splitSentences(text);
+        var idx = 0;
+        /* Chrome desktop can pause long synthesis — keep it resumed while we speak */
+        stopResumeTimer();
+        resumeTimer = setInterval(function () {
+            if (speaking && speechSynthesis.speaking && !speechSynthesis.pending) {
+                if (speechSynthesis.paused) speechSynthesis.resume();
+            }
+        }, 5000);
+        function next() {
+            if (token !== speakToken) return;
+            if (idx >= sentences.length) {
+                speaking = false;
+                stopResumeTimer();
+                setStatus("", SCRIPT[currentLang].statusReady);
+                return;
+            }
+            var u = new SpeechSynthesisUtterance(sentences[idx]);
+            u.voice = voice;
+            u.lang = voice.lang || LANGS[langKey].recog;
+            u.rate = RATE;
+            u.pitch = PITCH;
+            u.onend = function () { idx++; next(); };
+            u.onerror = function () { idx++; next(); };
+            speechSynthesis.speak(u);
+        }
+        next();
+    }
+
+    function stopSpeaking() {
+        speakToken++;
+        speaking = false;
+        stopResumeTimer();
+        if ("speechSynthesis" in window) speechSynthesis.cancel();
+    }
+
+    /* ============ CHAT UI ============ */
+    function addMsg(text, who, langKey, withWa) {
+        var div = document.createElement("div");
+        div.className = "msg " + who;
+        div.setAttribute("dir", LANGS[langKey].dir);
+        div.setAttribute("lang", LANGS[langKey].recog);
+        var span = document.createElement("span");
+        span.textContent = text;
+        div.appendChild(span);
+        if (withWa) {
+            var br = document.createElement("br");
+            var a = document.createElement("a");
+            a.className = "wa-inline";
+            a.href = WA_LINK;
+            a.target = "_blank";
+            a.rel = "noopener";
+            a.textContent = "💬 " + SCRIPT[langKey].waButton;
+            div.appendChild(br);
+            div.appendChild(a);
+        }
+        chatLog.appendChild(div);
+        chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function botReply(intent, langKey) {
+        var S = SCRIPT[langKey];
+        var text = S[intent] || S.fallback;
+        var withWa = (intent === "contact" || intent === "fallback");
+        setStatus("", S.statusThinking);
+        setTimeout(function () {
+            addMsg(text, "bot", langKey, withWa);
+            speak(text, langKey);
+            if (!("speechSynthesis" in window) || !pickVoice(langKey)) setStatus("", S.statusReady);
+        }, 350);
+    }
+
+    function handleUserText(text) {
+        if (!text || !text.trim()) return;
+        addMsg(text.trim(), "user", currentLang, false);
+        botReply(matchIntent(text), currentLang);
+    }
+
+    /* ============ SPEECH RECOGNITION ============ */
+    var Recog = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    var recog = null;
+
+    function startListening() {
+        var S = SCRIPT[currentLang];
+        if (!Recog) {
+            setStatus("", S.statusNoMic);
+            micHint.textContent = S.statusNoMic;
+            typeInput.focus();
+            return;
+        }
+        stopSpeaking();
+        recog = new Recog();
+        recog.lang = LANGS[currentLang].recog;
+        recog.interimResults = true;
+        recog.maxAlternatives = 1;
+        var finalText = "";
+        recog.onresult = function (e) {
+            var interim = "";
+            for (var i = e.resultIndex; i < e.results.length; i++) {
+                if (e.results[i].isFinal) finalText += e.results[i][0].transcript;
+                else interim += e.results[i][0].transcript;
+            }
+            if (interim) statusText.textContent = "“" + interim + "”";
+        };
+        recog.onerror = function (e) {
+            listening = false;
+            if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+                setStatus("", "Microphone permission was blocked — please type your question instead.");
+            } else if (e.error !== "aborted") {
+                setStatus("", SCRIPT[currentLang].statusReady);
+            }
+        };
+        recog.onend = function () {
+            listening = false;
+            if (finalText.trim()) handleUserText(finalText);
+            else if (!speaking) setStatus("", SCRIPT[currentLang].statusReady);
+        };
+        try {
+            recog.start();
+            listening = true;
+            setStatus("listening", S.statusListening);
+        } catch (err) {
+            listening = false;
+            setStatus("", S.statusReady);
+        }
+    }
+
+    micBtn.addEventListener("click", function () {
+        if (listening && recog) { recog.stop(); return; }
+        if (speaking) { stopSpeaking(); setStatus("", SCRIPT[currentLang].statusReady); return; }
+        startListening();
+    });
+
+    /* ============ CHIPS + TYPING ============ */
+    function renderChips() {
+        chipsBox.innerHTML = "";
+        SCRIPT[currentLang].chips.forEach(function (chip) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "chip";
+            b.textContent = chip.q;
+            if (LANGS[currentLang].dir === "rtl") b.setAttribute("dir", "rtl");
+            b.addEventListener("click", function () {
+                addMsg(chip.q, "user", currentLang, false);
+                botReply(chip.intent, currentLang);
+            });
+            chipsBox.appendChild(b);
+        });
+    }
+
+    typeRow.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = typeInput.value;
+        typeInput.value = "";
+        handleUserText(v);
+    });
+
+    /* ============ LANGUAGE SWITCHING ============ */
+    function setLanguage(langKey, greet) {
+        stopSpeaking();
+        if (listening && recog) { try { recog.abort(); } catch (e) {} listening = false; }
+        currentLang = langKey;
+        var L = LANGS[langKey], S = SCRIPT[langKey];
+        for (var i = 0; i < pills.length; i++) {
+            pills[i].classList.toggle("active", pills[i].getAttribute("data-lang") === langKey);
+        }
+        document.documentElement.setAttribute("lang", L.recog);
+        typeRow.setAttribute("dir", L.dir);
+        typeInput.setAttribute("dir", L.dir);
+        typeInput.placeholder = L.typePlaceholder;
+        sendBtn.textContent = L.sendLabel;
+        micHint.textContent = S.micHint;
+        setStatus("", S.statusReady);
+        renderChips();
+        updateVoiceNote();
+        if (greet && !greeted[langKey]) {
+            greeted[langKey] = true;
+            addMsg(S.greeting, "bot", langKey, false);
+            speak(S.greeting, langKey);
+            if (!("speechSynthesis" in window) || !pickVoice(langKey)) setStatus("", S.statusReady);
+        }
+    }
+
+    for (var p = 0; p < pills.length; p++) {
+        pills[p].addEventListener("click", function () {
+            setLanguage(this.getAttribute("data-lang"), true);
+        });
+    }
+
+    /* ============ INIT ============ */
+    setLanguage("en", false);
+    addMsg(SCRIPT.en.greeting, "bot", "en", false);
+    greeted.en = true;
+    if (!Recog) micHint.textContent = SCRIPT.en.statusNoMic;
+})();
 </script>
 
 <a class="wa-float" href="https://wa.me/971527157894?text=Hello%20Point%20Media%2C%20I%20want%20a%20free%20website%20audit." target="_blank" rel="noopener" aria-label="Chat with Point Media on WhatsApp"><i class="fab fa-whatsapp"></i></a>

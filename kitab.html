@@ -11,14 +11,15 @@
 <meta property="og:image" content="https://book.point-media.link/cover.jpg">
 <meta property="og:url" content="https://point-media.link/kitab.html"><meta property="og:type" content="book"><meta property="og:site_name" content="Point Media"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="پردیس میں عزت — سید آصف علی"><meta name="twitter:description" content="UAE mein Pakistani ke liye saleeqa aur karobar ka rasta. Free Urdu book, PDF and EPUB download."><meta name="twitter:image" content="https://book.point-media.link/cover.jpg"><meta name="twitter:url" content="https://point-media.link/kitab.html">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Merriweather:wght@700;900&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"پردیس میں عزت","alternateName":"Pardes Mein Izzat","author":{"@type":"Person","name":"Syed Asif Ali","url":"https://syedasifali.link/"},"inLanguage":"ur","bookFormat":"https://schema.org/EBook","isAccessibleForFree":true,"image":"https://book.point-media.link/cover.jpg","url":"https://point-media.link/kitab.html"}</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f7fb;color:#1d2b3a;font-family:'Noto Nastaliq Urdu',serif;line-height:2.2}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:#0a2540;direction:ltr;font-family:'Merriweather',Georgia,serif;box-shadow:0 4px 18px rgba(10,37,64,.25)}
-header a{color:#fff;text-decoration:none;letter-spacing:2px;font-weight:700}
-header a span{color:#7db9ec}
+header{background:#0a2540;color:#fff;position:sticky;top:0;z-index:5000;box-shadow:0 4px 18px rgba(10,37,64,.25);direction:ltr;font-family:'Lato',sans-serif}.head-in{max-width:1150px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px 28px}.logo{font-family:'Merriweather',serif;font-weight:900;font-size:1.25rem;color:#fff;text-decoration:none;letter-spacing:.02em}.logo span{color:#7db9ec}.nav-menu{display:flex;gap:18px;list-style:none;margin:0;padding:0}.nav-menu a{color:#cfe1f2;font-size:.78rem;font-weight:400;letter-spacing:.04em;text-decoration:none}.nav-menu a:hover{color:#fff}.menu-toggle{display:none;font-size:20px;color:#fff;cursor:pointer;background:none;border:none}.mobile-overlay{display:none;background:#103a63;padding:10px 28px 18px}.mobile-overlay.active{display:block}.mobile-overlay ul{list-style:none;margin:0;padding:0}.mobile-overlay li{border-bottom:1px solid rgba(255,255,255,.08);padding:9px 0}.mobile-overlay a{color:#eaf2fa;font-size:.85rem;letter-spacing:.06em;text-decoration:none}@media(max-width:1020px){.nav-menu{display:none}.menu-toggle{display:block}}
+
+
 .wrap{max-width:980px;margin:auto;padding:44px 20px 64px;display:grid;grid-template-columns:300px 1fr;gap:38px;align-items:start}
 img.cover{width:100%;border-radius:14px;box-shadow:0 18px 44px rgba(10,37,64,.28);border:1px solid #dbe4ee}
 h1{font-size:52px;line-height:1.7;margin:0;color:#0a2540}
@@ -39,7 +40,40 @@ footer a{color:#1b7fd4;font-weight:700}
 </style>
 </head>
 <body>
-<header><a href="index.html">POINT <span>MEDIA</span></a><a href="https://book.point-media.link/">BOOK</a></header>
+<header>
+  <div class="head-in">
+    <a href="https://point-media.link/" class="logo">POINT <span>MEDIA</span></a>
+    <ul class="nav-menu">
+        <li><a href="https://point-media.link/">HOME</a></li>
+        <li><a href="https://point-media.link/about.html">ABOUT</a></li>
+        <li><a href="https://point-media.link/founder.html">FOUNDER</a></li>
+        <li><a href="https://point-media.link/services.html">SERVICES</a></li>
+        <li><a href="https://pointika.link/">POINTIKA</a></li>
+        <li><a href="https://point-media.link/press.html">PRESS</a></li>
+        <li><a href="https://point-media.link/audit.html">FREE AUDIT</a></li>
+        <li><a href="https://scanner.point-media.link/">SCANNER</a></li>
+        <li><a href="voice.html">VOICE AI</a></li>
+        <li><a href="kitab.html">BOOK</a></li>
+        <li><a href="https://point-media.link/contact.html">CONTACT</a></li>
+    </ul>
+    <button class="menu-toggle" id="openMenu" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  </div>
+  <div class="mobile-overlay" id="mobileOverlay">
+    <ul>
+        <li><a href="https://point-media.link/">HOME</a></li>
+        <li><a href="https://point-media.link/about.html">ABOUT</a></li>
+        <li><a href="https://point-media.link/founder.html">FOUNDER</a></li>
+        <li><a href="https://point-media.link/services.html">SERVICES</a></li>
+        <li><a href="https://pointika.link/">POINTIKA</a></li>
+        <li><a href="https://point-media.link/press.html">PRESS</a></li>
+        <li><a href="https://point-media.link/audit.html">FREE AUDIT</a></li>
+        <li><a href="https://scanner.point-media.link/">SCANNER</a></li>
+        <li><a href="voice.html">VOICE AI</a></li>
+        <li><a href="kitab.html">BOOK</a></li>
+        <li><a href="https://point-media.link/contact.html">CONTACT</a></li>
+    </ul>
+  </div>
+</header>
 <main class="wrap">
 <img class="cover" src="https://book.point-media.link/cover.jpg" alt="پردیس میں عزت کتاب کا سرورق">
 <section>
@@ -61,5 +95,11 @@ footer a{color:#1b7fd4;font-weight:700}
 <footer>Point Media — By Syed Asif Ali · <a href="https://point-media.link/">point-media.link</a> · <a href="https://syedasifali.link/">syedasifali.link</a> · <a href="https://www.instagram.com/syedasifaliofficial">@syedasifaliofficial</a></footer>
 </section>
 </main>
+<script>
+const openBtn = document.getElementById('openMenu');
+const overlay = document.getElementById('mobileOverlay');
+openBtn.onclick = (e) => { e.stopPropagation(); overlay.classList.toggle('active'); openBtn.innerHTML = overlay.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>'; };
+document.addEventListener('click', (e) => { if (!overlay.contains(e.target) && e.target !== openBtn) { overlay.classList.remove('active'); openBtn.innerHTML = '<i class="fas fa-bars"></i>'; } });
+</script>
 </body>
 </html>
